@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="t">
+  <title id="t">11 fan</title>
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="18" x2="82">
+      <stop offset="0" stop-color="#14361f"/>
+      <stop offset=".35" stop-color="#1e7e34"/>
+      <stop offset="1" stop-color="#28a745"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="22" fill="#e8f3ea"/>
+  <!-- 11: concept A letterforms, not connected to fan or the pitch line -->
+  <g transform="translate(51.3,32.5) scale(1.2203) translate(-15.5,-17.25)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 13L13 5V29.5" stroke="#14361f" stroke-width="5"/>
+    <path d="M22.5 9.5L26 5V29.5" stroke="#14361f" stroke-width="5"/>
+  </g>
+  <!-- fan: same placement as concept-b_icon, exact A/JL fan paths -->
+  <g transform="translate(50,53.5) scale(1.38) translate(-57.25,-3.3)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#1e7e34" stroke-width="3.4">
+        <path d="M40.5 23V9.5a4.5 4.5 0 0 1 4.5-4.5H46.5M37 13.5H45.5M62 13V23M68.5 13V23M68.5 18a4.5 4.5 0 0 1 9 0V23"/>
+        <circle cx="55.5" cy="18" r="5"/>
+      </g>
+    </g>
+    <path d="M55.5 15.6l2.28 1.66-.87 2.68h-2.82l-.87-2.68z" fill="#28a745"/>
+  </g>
+  <!-- separate pitch line under fan (layout like concept B, not joined to the 11) -->
+  <path d="M18 88H82" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
+</svg>

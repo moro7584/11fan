@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<!--
+  Version / 版: 0.11.0
+  Display name and logo: edit APP.name / APP.logo in the first <script> only.
+  表示名とロゴは、先頭スクリプトの APP.name / APP.logo だけを編集する。
+  Internal IDs (APP.id, storageKey, langKey, sizeKey) are fixed so saved
+  teams and exported JSON keep working when the display name changes.
+  内部IDは既存データのために、名称変更だけでは変えない。
+  ---------------------------------------------------------------
+  Copyright © 2026 moro7584
+  LICENSE: UNDETERMINED / ライセンスは未確定
+  This file is NOT released under MIT or any other license yet.
+  このファイルは、まだ MIT などのライセンスでは公開されていません。
+  ---------------------------------------------------------------
+-->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#14361f">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <title></title>
+  <script>
+  /* ========== アプリ設定（名称・ロゴ・版・紹介ページURLを変えるときは、ここだけを編集） ==========
+     表示名: APP.name
+     ロゴ:   APP.logo（ヘッダーと PNG 書出が同じ定義を使う）
+     版表記: APP.version（画面下部の小さな表記。0.11.0 から「（仮）」を外した）
+     紹介ページ: APP.homeUrl（サイト版・ダウンロード版で共用する絶対URL。新しいタブで開く）
+     内部ID（APP.id / storageKey / langKey / sizeKey）は、表示名とは別。
+     名称だけ変えるときは触らない。変えると既存の保存データや JSON が
+     読めなくなることがある。
+     保存キーを変えるときは、古いキーを APP.legacyStorageKeys に追加する。
+     JSON の app 識別子を変えるときは、古い ID を APP.legacyIds に追加する。
+     ================================================================= */
+  var APP = {
+    name: "11 fan",
+    id: "my11",
+    version: "0.11.0",
+    homeUrl: "https://jlfan.jp/11fan/",
+    storageKey: "my11-v1",
+    langKey: "my11-lang",
+    sizeKey: "my11-name-size",
+    legacyIds: [],
+    legacyStorageKeys: [],
+    /* スマホ表示で常に見える「閲覧｜編集」切替の位置。
+       "top"    … 画面上部に固定（スクロールしても残る）
+       "bottom" … 画面下部に固定（親指の位置）
+       "none"   … 出さない（パネル内の切替だけ）
+       別案に変えるときは、この値を変えるだけ。新しい位置を足すときは
+       CSS の body.mode-dock-<値> の規則を足す。動作（setEditMode）は共通。 */
+    modeTogglePosition: "top",
+    logo: {
+      viewBox: "0 0 86 36",
+      gradients: [
+        {
+          id: "brandLogoGrad",
+          units: "userSpaceOnUse",
+          x1: 26,
+          x2: 84,
+          stops: [
+            { offset: 0, color: "#14361f" },
+            { offset: 0.35, color: "#1e7e34" },
+            { offset: 1, color: "#28a745" }
+          ]
+        }
+      ],
+      strokes: [
+        { color: "#14361f", width: 5, paths: ["M5 13L13 5V29.5"] },
+        { color: "url(#brandLogoGrad)", width: 5, paths: ["M22.5 9.5L26 5V29.5H82"] },
+        {
+          color: "#1e7e34",
+          width: 3.4,
+          paths: ["M40.5 23V9.5a4.5 4.5 0 0 1 4.5-4.5H46.5M37 13.5H45.5M62 13V23M68.5 13V23M68.5 18a4.5 4.5 0 0 1 9 0V23"],
+          circles: [{ cx: 55.5, cy: 18, r: 5 }]
+        }
+      ],
+      fills: [
+        { color: "#28a745", path: "M55.5 15.6l2.28 1.66-.87 2.68h-2.82l-.87-2.68z" }
+      ]
+    }
+  };
+  var SVG_NS = "http://www.w3.org/2000/svg";
+function mountBrandLogo(target) {
+    var el = target || document.querySelector("h1.brand-logo");
+    if (!el || !APP.logo) return;
+    var logo = APP.logo;
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svg.setAttribute("viewBox", logo.viewBox || "0 0 86 36");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", APP.name);
+    svg.setAttribute("focusable", "false");
+    if (logo.gradients && logo.gradients.length) {
+      var defs = document.createElementNS(SVG_NS, "defs");
+      logo.gradients.forEach(function (gr) {
+        var lg = document.createElementNS(SVG_NS, "linearGradient");
+        lg.setAttribute("id", gr.id);
+        if (gr.units) lg.setAttribute("gradientUnits", gr.units);
+        if (gr.x1 != null) lg.setAttribute("x1", String(gr.x1));
+        if (gr.x2 != null) lg.setAttribute("x2", String(gr.x2));
+        if (gr.y1 != null) lg.setAttribute("y1", String(gr.y1));
+        if (gr.y2 != null) lg.setAttribute("y2", String(gr.y2));
+        (gr.stops || []).forEach(function (st) {
+          var stop = document.createElementNS(SVG_NS, "stop");
+          stop.setAttribute("offset", String(st.offset));
+          stop.setAttribute("stop-color", st.color);
+          lg.appendChild(stop);
+        });
+        defs.appendChild(lg);
+      });
+      svg.appendChild(defs);
+    }
+    var root = document.createElementNS(SVG_NS, "g");
+    root.setAttribute("fill", "none");
+    root.setAttribute("stroke-linecap", "round");
+    root.setAttribute("stroke-linejoin", "round");
+    (logo.strokes || []).forEach(function (st) {
+      var g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("stroke", st.color);
+      g.setAttribute("stroke-width", String(st.width));
+      (st.paths || []).forEach(function (d) {
+        var p = document.createElementNS(SVG_NS, "path");
+        p.setAttribute("d", d);
+        g.appendChild(p);
+      });
+      (st.circles || []).forEach(function (c) {
+        var cir = document.createElementNS(SVG_NS, "circle");
+        cir.setAttribute("cx", String(c.cx));
+        cir.setAttribute("cy", String(c.cy));
+        cir.setAttribute("r", String(c.r));
+        g.appendChild(cir);
+      });
+      root.appendChild(g);
+    });
+    svg.appendChild(root);
+    (logo.fills || []).forEach(function (fl) {
+      if (fl.path) {
+        var p = document.createElementNS(SVG_NS, "path");
+        p.setAttribute("d", fl.path);
+        p.setAttribute("fill", fl.color);
+        svg.appendChild(p);
+        return;
+      }
+      if (!fl.rect) return;
+      var r = fl.rect;
+      var rect = document.createElementNS(SVG_NS, "rect");
+      rect.setAttribute("x", String(r.x));
+      rect.setAttribute("y", String(r.y));
+      rect.setAttribute("width", String(r.width));
+      rect.setAttribute("height", String(r.height));
+      if (r.rx != null) rect.setAttribute("rx", String(r.rx));
+      rect.setAttribute("fill", fl.color);
+      svg.appendChild(rect);
+    });
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(svg);
+  }
+  function canvasLogoColor(ctx, logo, color) {
+    if (typeof color === "string" && color.indexOf("url(#") === 0) {
+      var id = color.slice(5, color.length - 1);
+      var grads = logo.gradients || [];
+      var i, g, lg;
+      for (i = 0; i < grads.length; i++) {
+        if (grads[i].id === id) {
+          g = grads[i];
+          lg = ctx.createLinearGradient(g.x1 || 0, g.y1 || 0, g.x2 || 0, g.y2 || 0);
+          (g.stops || []).forEach(function (st) {
+            lg.addColorStop(Number(st.offset), st.color);
+          });
+          return lg;
+        }
+      }
+    }
+    return color;
+  }
+  function drawBrandLogo(ctx, x, y, height) {
+    var logo = APP.logo || {};
+    var vb = String(logo.viewBox || "0 0 86 36").split(/\s+/);
+    var vh = Number(vb[3]) || 36;
+    var s = height / vh;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    (logo.strokes || []).forEach(function (st) {
+      ctx.strokeStyle = canvasLogoColor(ctx, logo, st.color);
+      ctx.lineWidth = st.width;
+      (st.paths || []).forEach(function (d) {
+        ctx.stroke(new Path2D(d));
+      });
+      (st.circles || []).forEach(function (c) {
+        ctx.beginPath();
+        ctx.arc(c.cx, c.cy, c.r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+    });
+    (logo.fills || []).forEach(function (fl) {
+      ctx.fillStyle = canvasLogoColor(ctx, logo, fl.color);
+      if (fl.path) {
+        ctx.fill(new Path2D(fl.path));
+        return;
+      }
+      if (!fl.rect) return;
+      var r = fl.rect;
+      if (r.rx && ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(r.x, r.y, r.width, r.height, r.rx);
+        ctx.fill();
+      } else {
+        ctx.fillRect(r.x, r.y, r.width, r.height);
+      }
+    });
+    ctx.restore();
+  }
+  function isAcceptedAppId(id) {
+    if (id == null) return true;
+    if (id === APP.id) return true;
+    var list = APP.legacyIds || [];
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i] === id) return true;
+    return false;
+  }
+  document.title = APP.name;
+  </script>
+  <style>
+    :root {
+      --gk: #FFD8B0;
+      --df: #FFF3B0;
+      --mf: #DDF5E6;
+      --fw: #BFDDF5;
+      --ink: #2C2A26;
+      --muted: #6B675F;
+      --line: #D8D4CA;
+      --paper: #F6F4EE;
+      --card: #FFFdf8;
+      --accent: #2F5D3A;
+      --accent-2: #3E7A4C;
+      --danger: #B94A3C;
+      --shadow: 0 8px 24px rgba(40, 36, 28, 0.1);
+      --token: 54px;
+      --font-latin: "Segoe UI", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+      --font-jp: "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Noto Sans JP", sans-serif;
+      --font: var(--font-latin), var(--font-jp);
+      --name-size: 13px;
+      --name-max: 92px;
+    }
+    html[data-name-size="s"] { --name-size: 11px; --name-max: 76px; }
+    html[data-name-size="m"] { --name-size: 13px; --name-max: 92px; }
+    html[data-name-size="l"] { --name-size: 15px; --name-max: 110px; }
+    @media (max-width: 820px) {
+      html[data-name-size="s"] { --name-size: 12px; --name-max: 80px; }
+      html[data-name-size="m"] { --name-size: 13px; --name-max: 96px; }
+      html[data-name-size="l"] { --name-size: 15px; --name-max: 112px; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scrollbar-gutter: stable; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #e7efe4 0%, transparent 50%),
+        var(--paper);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .disc, .btn.tmpl, .notation, .lang-btn, .mode-btn, .size-btn {
+      font-family: var(--font-latin), var(--font-jp);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .lang-btn { min-width: 6.2em; text-align: center; }
+    .btn.tmpl { min-width: 4.8em; text-align: center; }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .mode-toggle, .lang-toggle, .name-size {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .name-size { align-items: center; padding-left: 0; gap: 0; }
+    .name-size .group-label {
+      margin: 0;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      min-width: 4.8em;
+      text-align: center;
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      background: #f3f1ea;
+      border-right: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .mode-btn, .size-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+      min-width: 5.2em;
+      text-align: center;
+    }
+    .mode-btn:hover, .size-btn:hover { background: #f3f1ea; }
+    .mode-btn.is-on, .size-btn.is-on {
+      background: var(--accent);
+      color: #fff;
+    }
+    .mode-btn.is-on[data-mode="edit"] {
+      background: #e24b00;
+      color: #fff;
+      font-weight: 800;
+    }
+    .toolbar .btn {
+      min-width: 9.6em;
+      text-align: center;
+    }
+    .team-item .t-actions .btn {
+      min-width: 5.6em;
+      text-align: center;
+    }
+    #btnUndo {
+      min-width: 6.8em;
+      text-align: center;
+      margin-right: 16px;
+    }
+    .modal-head .btn, .confirm-actions .btn {
+      min-width: 10em;
+      text-align: center;
+    }
+    .legend span { min-width: 0; }
+    label.field > span { min-height: 1.35em; }
+    .pitch-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .mode-hint {
+      font-size: 12px;
+      color: #e8f3e8;
+      flex: 1 1 220px;
+      min-height: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    /* 凡例の下の操作（元に戻す・名前の大きさ）：縦並び・中央 */
+    .pitch-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 34px; /* 凡例との間に1行分の余白 */
+    }
+    .pitch-controls #btnUndo { margin-right: 0; }
+    /* チーム操作エリア */
+    .ops-panel { padding-top: 10px; padding-bottom: 10px; }
+    .ops-panel .toolbar { margin-top: 0; }
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .confirm-actions .btn { width: 100%; text-align: center; }
+    .modal p.confirm-body { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+    .tmpl-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .tmpl-picker .btn.tmpl {
+      width: 100%;
+      min-height: 44px;
+    }
+    .pitch-empty {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(20, 40, 24, 0.22);
+      border-radius: 8px;
+    }
+    .pitch-wrap.is-empty .pitch-empty { display: flex; }
+    .pitch-empty p {
+      margin: 0;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+    .team-list-empty {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 2px 4px;
+    }
+    #posPicks.is-disabled { pointer-events: none; opacity: 0.55; }
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      line-height: 0;
+    }
+    .brand-logo svg {
+      display: block;
+      height: 28px;
+      width: auto;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    header.app-header .lang-toggle {
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    .app-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      margin: 8px 0 0;
+      padding: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .app-foot a.home-link {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+    .app-foot a.home-link:hover { color: var(--accent); }
+    .app-foot .app-version { color: var(--muted); }
+    .app-foot[hidden] { display: none !important; }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .lang-btn:hover { background: #f3f1ea; }
+    .lang-btn.is-on {
+      background: var(--accent);
+      color: #fff;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    label.field input {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      width: 100%;
+    }
+    label.field input:focus {
+      outline: 2px solid #b7d4b8;
+      border-color: var(--accent-2);
+    }
+    .auto-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .auto-box .notation {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #eef5ee;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+    }
+    .auto-box .notation small {
+      margin-left: 8px;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .btn:hover { background: #f3f1ea; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #254a2f; }
+    .btn.danger { color: var(--danger); border-color: #ead0cc; }
+    .btn.danger:hover { background: #fbeeee; }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .teams-panel h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .team-list { display: flex; flex-direction: column; gap: 8px; }
+    .team-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .team-item:hover { border-color: #c8d8c6; }
+    .team-item.is-current {
+      border-color: var(--accent-2);
+      background: #f3f8f3;
+      box-shadow: inset 0 0 0 1px var(--accent-2);
+    }
+    .team-item .t-name {
+      font-weight: 700;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .team-item .t-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .team-item .t-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .team-item .t-actions .btn { padding: 4px 8px; font-size: 11px; }
+    .edit-banner {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      box-sizing: border-box;
+      height: calc(36px + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid transparent;
+    }
+    .edit-banner.is-view {
+      background: #e7efe4;
+      color: #2F5D3A;
+      border-bottom-color: #c9d7c4;
+    }
+    .edit-banner.is-edit {
+      background: #e24b00;
+      color: #fff;
+      border-bottom-color: #b83c00;
+    }
+    .pitch-wrap {
+      background: #1c3b24;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 0 0 5px transparent, var(--shadow);
+    }
+    .pitch {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      aspect-ratio: 68 / 105;
+      border-radius: 8px;
+      overflow: visible;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.85), 0 0 0 8px #245832;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          #3f9a4e 0 10%,
+          #368945 10% 20%
+        );
+      touch-action: pan-y;
+    }
+    .pitch-wrap.is-edit .pitch { touch-action: none; }
+    .pitch-wrap.is-edit {
+      box-shadow: 0 0 0 5px #e24b00, var(--shadow);
+    }
+    .pitch-wrap.is-view .token { cursor: pointer; touch-action: manipulation; }
+    .pitch-wrap.is-edit .token { touch-action: none; }
+    .pitch-wrap.is-edit .token { cursor: grab; }
+    .pitch svg.lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .token {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--token);
+      height: var(--token);
+      min-width: var(--token);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .token.is-dragging {
+      cursor: grabbing;
+      z-index: 5;
+    }
+    .token.is-dragging .disc {
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4)) drop-shadow(0 3px 8px rgba(0,0,0,0.32));
+    }
+    .token.is-editing .disc-shape .halo { display: block; }
+    .token .disc {
+      width: var(--token);
+      height: var(--token);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.32)) drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+    }
+    .token .disc-shape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .token .disc-shape .body {
+      stroke: #fff;
+      stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .token.pos-GK .disc-shape .body { fill: var(--gk); }
+    .token.pos-DF .disc-shape .body { fill: var(--df); }
+    .token.pos-MF .disc-shape .body { fill: var(--mf); }
+    .token.pos-FW .disc-shape .body { fill: var(--fw); }
+    .token .disc-shape .halo {
+      display: none;
+      fill: none;
+      stroke: rgba(47, 93, 58, 0.55);
+      stroke-width: 9;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .token .disc-num { position: relative; z-index: 1; line-height: 1; }
+    .token.pos-GK .disc-num { top: -1px; }
+    .token.pos-FW .disc-num { top: 2px; }
+    .token .pname {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      margin-top: 4px;
+      transform: translateX(-50%);
+      max-width: var(--name-max);
+      font-size: var(--name-size);
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      background: rgba(18, 22, 16, 0.62);
+      border-radius: 6px;
+      padding: 2px 6px;
+      line-height: 1.25;
+      pointer-events: none;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      width: max-content;
+      white-space: normal;
+    }
+    .token .pname.is-empty { display: none; }
+    .token.name-above .pname {
+      top: auto;
+      bottom: 100%;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .token.name-shift-right .pname { transform: translateX(calc(-50% + 10px)); }
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      color: #e8f3e8;
+      font-size: 12px;
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      display: block;
+      overflow: visible;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    }
+    .swatch .body {
+      stroke: #fff;
+      stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .swatch.gk .body { fill: var(--gk); }
+    .swatch.df .body { fill: var(--df); }
+    .swatch.mf .body { fill: var(--mf); }
+    .swatch.fw .body { fill: var(--fw); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 28, 24, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 16px;
+    }
+    .overlay.is-open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: min(360px, 100%);
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; flex: 1; min-width: 0; line-height: 1.3; }
+    .modal-head .btn { flex: 0 0 auto; }
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+    .modal .row { margin-bottom: 10px; }
+    .modal label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .modal input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .pos-picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pos-pick {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      background: #f7f5f0;
+    }
+    .pos-pick[data-pos="GK"] { background: var(--gk); }
+    .pos-pick[data-pos="DF"] { background: var(--df); }
+    .pos-pick[data-pos="MF"] { background: var(--mf); }
+    .pos-pick[data-pos="FW"] { background: var(--fw); }
+    .pos-pick.is-on { outline: 2px solid var(--accent); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .modal-actions:has(#btnEditFromView[hidden]) { display: none; margin: 0; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c2a26;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 30;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .fold-summary { display: none; list-style: none; }
+    .fold-summary::-webkit-details-marker { display: none; }
+    body.is-dragging-token {
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+    .btn, .lang-btn, .pos-pick { touch-action: manipulation; }
+
+    /* --- 常時表示のモード切替（ピル型「閲覧｜編集」）---
+       ・設定は APP.modeTogglePosition（"top" / "bottom" / "none"）だけ。起動時に
+         body.mode-dock-<値> が付き、見た目はすべて CSS で切り替わる。
+       ・スマホ: #modeDock（"top"=画面上部に固定、"bottom"=画面下部に固定）。
+       ・PC   : #modeBarPc（グラウンドの上、スクロール固定なし。"top"/"bottom" で表示）。
+       ・"none": どちらも出さず、パネル内の小さな切替（.pitch-toolbar .mode-toggle）を使う。
+       ・中のボタンはどれも .mode-btn[data-mode] なので、押すと setEditMode() の
+         1か所を通り、applyModeUI() が全部の切替の状態を同時に揃える。
+       ・新しい位置を足すときは、正規表現（applyModeTogglePosition）と CSS 規則を足す。 */
+    .mode-dock, .mode-bar-pc { display: none; }
+    .mode-dock-pill {
+      pointer-events: auto;
+      display: flex;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+    }
+    .mode-dock-pill.is-edit {
+      border-color: #e24b00;
+      box-shadow: 0 0 0 3px rgba(226, 75, 0, 0.30), 0 3px 12px rgba(0, 0, 0, 0.16);
+    }
+    .mode-dock-pill .mode-btn {
+      flex: 1 1 0;
+      min-width: 84px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #5b574f;
+      touch-action: manipulation;
+    }
+    .mode-dock-pill .mode-btn.is-on { background: var(--accent); color: #fff; }
+    .mode-dock-pill .mode-btn.is-on[data-mode="edit"] { background: #e24b00; color: #fff; font-weight: 800; }
+    /* 常時表示の切替があるときは、パネル内の小さな切替は出さない（同じものを2つ並べない） */
+    body.mode-dock-top .pitch-toolbar .mode-toggle,
+    body.mode-dock-bottom .pitch-toolbar .mode-toggle { display: none; }
+    @media (min-width: 821px) {
+      body.mode-dock-top .mode-bar-pc,
+      body.mode-dock-bottom .mode-bar-pc {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 12px;
+        max-width: 520px;
+      }
+      .mode-bar-pc .mode-dock-pill { width: 100%; background: rgba(255, 255, 255, 0.92); }
+    }
+    @media (max-width: 820px) {
+      body.mode-dock-top .mode-dock,
+      body.mode-dock-bottom .mode-dock {
+        display: flex;
+        justify-content: center;
+        z-index: 19; /* 編集パネル（overlay: 20）より下 */
+        pointer-events: none;
+      }
+      body.mode-dock-top .mode-dock {
+        position: sticky;
+        top: 0;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+        background: rgba(246, 244, 238, 0.92);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+      body.mode-dock-top #editBanner { display: none; }
+      body.mode-dock-bottom .mode-dock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      body.mode-dock-bottom .app { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+      body.mode-dock-top .mode-dock .mode-dock-pill { width: 100%; max-width: 480px; }
+      body.mode-dock-bottom .mode-dock .mode-dock-pill {
+        background: rgba(255, 255, 255, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      }
+    }
+    /* マイチーム上部の「新規作成」：ピル型の他ボタンと区別する「追加カード」風
+       （角丸の四角・淡い水色・破線枠・丸の中の＋）。ID とクリック処理は従来どおり */
+    .btn.btn-new-team {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px dashed #8DB8DE;
+      background: #EAF4FC;
+      color: #24527A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: none;
+    }
+    .btn.btn-new-team:hover { background: #DCECF9; border-color: #6FA3D2; }
+    .btn.btn-new-team:focus-visible { outline: 2px solid #24527A; outline-offset: 2px; }
+    .btn.btn-new-team::before {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #24527A;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 800;
+    }
+    @media (max-width: 820px) {
+      :root { --token: 48px; }
+      .app {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px 10px calc(20px + env(safe-area-inset-bottom));
+      }
+      header.app-header {
+        order: 1;
+        align-items: center;
+        margin-bottom: 0;
+        gap: 8px;
+      }
+      header.app-header .lang-toggle { margin-left: auto; }
+      .app-foot { order: 5; margin: 2px 0 0; }
+      .brand p { display: none; }
+      .brand-logo svg { height: 24px; }
+      .lang-btn, .mode-btn, .size-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .pitch-toolbar { margin-bottom: 8px; }
+      .mode-hint { font-size: 11px; }
+      .pitch-wrap.is-view .pitch { touch-action: pan-y; }
+      .pitch-wrap.is-edit .pitch { touch-action: none; }
+      .layout { display: contents; }
+      .pitch-wrap {
+        order: 2;
+        padding: 10px;
+        border-radius: 14px;
+      }
+      .pitch {
+        max-width: min(100%, calc((100dvh - 8.5rem) * 68 / 105));
+        touch-action: none;
+        -webkit-user-select: none;
+      }
+      .editor-panel { order: 3; margin-bottom: 0; }
+      .ops-panel { order: 3; margin-bottom: 0; padding: 14px; }
+      .ops-panel .fold[open] .toolbar { margin-top: 12px; }
+      .teams-panel {
+        order: 4;
+        display: block;
+        margin-bottom: 0;
+      }
+      .meta-grid { grid-template-columns: 1fr; }
+      .teams-heading { display: none; }
+      .fold-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--accent);
+        cursor: pointer;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .fold-summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid var(--accent);
+        border-bottom: 2px solid var(--accent);
+        transform: rotate(45deg);
+        margin-right: 6px;
+        transition: transform 0.15s;
+      }
+      .fold[open] > .fold-summary::after {
+        transform: rotate(-135deg);
+        margin-top: 6px;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+      .team-item .t-actions .btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      label.field input {
+        min-height: 44px;
+        font-size: 16px;
+      }
+      .auto-box .notation { min-height: 44px; }
+      .overlay {
+        align-items: flex-end;
+        padding: 0;
+        background: rgba(30, 28, 24, 0.45);
+      }
+      .modal {
+        width: 100%;
+        max-width: none;
+        border-radius: 20px 20px 0 0;
+        padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+        max-height: min(90dvh, 100%);
+        overflow: auto;
+        box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+      }
+      .modal::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        background: #d8d4ca;
+        border-radius: 2px;
+        margin: 6px auto 12px;
+      }
+      .modal input {
+        min-height: 44px;
+        font-size: 16px;
+      }
+      .pos-pick { min-height: 44px; }
+      .modal-actions .btn, .modal-head .btn { min-width: 88px; min-height: 44px; }
+      .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .token .disc { font-size: 18px; }
+    }
+    @media (max-width: 520px) {
+      .legend { gap: 10px; font-size: 11px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="edit-banner is-view" id="editBanner" role="status">
+    <span data-i18n="viewingBanner">閲覧モード</span>
+  </div>
+  <div class="mode-dock" id="modeDock">
+    <div class="mode-dock-pill" id="modeDockPill" role="group" data-i18n-aria="modeGroup" aria-label="表示モード">
+      <button type="button" class="mode-btn is-on" data-mode="view" data-i18n="dockView">閲覧モード</button>
+      <button type="button" class="mode-btn" data-mode="edit" data-i18n="dockEdit">編集モード</button>
+    </div>
+  </div>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="brand-logo"></h1>
+        <script>mountBrandLogo();</script>
+        <p data-i18n="tagline">自分だけのイレブンを組もう</p>
+      </div>
+      <div class="lang-toggle" role="group" data-i18n-aria="langGroup" aria-label="表示言語">
+        <button type="button" class="lang-btn is-on" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <section class="panel editor-panel">
+      <details class="fold fold-meta" id="foldMeta" open>
+      <summary class="fold-summary" data-i18n="foldMeta">チーム情報</summary>
+      <div class="fold-body">
+      <div class="meta-grid">
+        <label class="field"><span data-i18n="labelTeam">チーム名</span>
+          <input id="teamName" type="text" maxlength="40" autocomplete="off">
+        </label>
+        <label class="field"><span data-i18n="labelNickname">作成者ニックネーム</span>
+          <input id="nickname" type="text" maxlength="30" autocomplete="off">
+        </label>
+        <div class="auto-box">
+          <label class="field" style="margin:0" data-i18n="labelAuto">自動表記（DF-MF-FW）</label>
+          <div class="notation" id="autoNotation">4-4-2 <small data-i18n="autoComputed">人数から自動計算</small></div>
+        </div>
+      </div>
+      </div>
+      </details>
+    </section>
+
+    <!-- チーム操作：スマホは見出しつき折りたたみ、PC は見出しなし（.fold-summary は PC で非表示） -->
+    <section class="panel ops-panel">
+      <details class="fold fold-ops" id="foldOps" open>
+      <summary class="fold-summary" data-i18n="foldOps">チーム操作</summary>
+      <div class="fold-body">
+      <div class="toolbar ops-toolbar">
+        <button type="button" class="btn" id="btnExport" data-i18n="btnExportJson">JSON書き出し</button>
+        <button type="button" class="btn" id="btnImport" data-i18n="btnImportJson">JSON読み込み</button>
+        <button type="button" class="btn primary" id="btnPng" data-i18n="btnSaveImage">画像として保存</button>
+        <input id="fileImport" type="file" accept="application/json,.json" hidden>
+      </div>
+      </div>
+      </details>
+    </section>
+
+    <div class="layout">
+      <details class="panel teams-panel fold fold-teams" id="teamsPanel" open>
+        <summary class="fold-summary" data-i18n="myTeams">マイチーム</summary>
+        <h2 class="teams-heading" data-i18n="myTeams">マイチーム</h2>
+        <button type="button" class="btn btn-new-team" id="btnNew" data-i18n="btnNew">新規作成</button>
+        <div class="team-list" id="teamList"></div>
+      </details>
+      <div class="pitch-wrap is-view" id="pitchWrap">
+        <div class="mode-bar-pc" id="modeBarPc">
+          <div class="mode-dock-pill" role="group" data-i18n-aria="modeGroup" aria-label="表示モード">
+            <button type="button" class="mode-btn is-on" data-mode="view" data-i18n="dockView">閲覧モード</button>
+            <button type="button" class="mode-btn" data-mode="edit" data-i18n="dockEdit">編集モード</button>
+          </div>
+        </div>
+        <div class="pitch-toolbar">
+          <div class="mode-toggle" role="group" data-i18n-aria="modeGroup" aria-label="表示モード">
+            <button type="button" class="mode-btn is-on" id="btnModeView2" data-mode="view" data-i18n="modeView">閲覧</button>
+            <button type="button" class="mode-btn" id="btnModeEdit2" data-mode="edit" data-i18n="modeEdit">編集</button>
+          </div>
+          <span class="mode-hint" id="modeHint" data-i18n="modeViewHint">駒は固定されています</span>
+        </div>
+        <div class="pitch" id="pitch" aria-label="サッカーピッチ" data-i18n-aria="pitchAria">
+          <svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#fff" stroke-width="0.45" stroke-opacity="0.95">
+              <rect x="1" y="1" width="66" height="103" />
+              <line x1="1" y1="52.5" x2="67" y2="52.5" />
+              <circle cx="34" cy="52.5" r="9.15" />
+              <circle cx="34" cy="52.5" r="0.55" fill="#fff" stroke="none" />
+              <!-- opponent (top) -->
+              <rect x="13.84" y="1" width="40.32" height="16.5" />
+              <rect x="24.84" y="1" width="18.32" height="5.5" />
+              <circle cx="34" cy="12" r="0.5" fill="#fff" stroke="none" />
+              <path d="M 26.687,17.5 A 9.15,9.15 0 0 0 41.313,17.5" />
+              <path d="M 1,1 A 1,1 0 0 0 2,1" />
+              <path d="M 67,1 A 1,1 0 0 1 66,1" />
+              <path d="M 32.5,1 L 32.5,0.2 L 35.5,0.2 L 35.5,1" />
+              <!-- own goal (bottom) -->
+              <rect x="13.84" y="87.5" width="40.32" height="16.5" />
+              <rect x="24.84" y="98.5" width="18.32" height="5.5" />
+              <circle cx="34" cy="93" r="0.5" fill="#fff" stroke="none" />
+              <path d="M 26.687,87.5 A 9.15,9.15 0 0 1 41.313,87.5" />
+              <path d="M 1,104 A 1,1 0 0 1 2,104" />
+              <path d="M 67,104 A 1,1 0 0 0 66,104" />
+              <path d="M 32.5,104 L 32.5,104.8 L 35.5,104.8 L 35.5,104" />
+            </g>
+          </svg>
+          <div class="pitch-empty" id="pitchEmpty">
+            <p data-i18n="emptyPitchHint">新規作成から、ひな形のフォーメーションを選んでください</p>
+            <button type="button" class="btn primary" id="btnNewOnPitch" data-i18n="btnNew">新規作成</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span>
+            <svg class="swatch gk" viewBox="0 0 48 48" aria-hidden="true"><path class="body" d="M24 5 L40 10 v14 c0 10-7.2 16.5-16 19 C15.2 40.5 8 34 8 24 V10z"/></svg>
+            <span data-i18n="legendGk">GK</span>
+          </span>
+          <span>
+            <svg class="swatch df" viewBox="0 0 48 48" aria-hidden="true"><polygon class="body" points="14,6.5 34,6.5 44,24 34,41.5 14,41.5 4,24"/></svg>
+            <span data-i18n="legendDf">DF</span>
+          </span>
+          <span>
+            <svg class="swatch mf" viewBox="0 0 48 48" aria-hidden="true"><circle class="body" cx="24" cy="24" r="20"/></svg>
+            <span data-i18n="legendMf">MF</span>
+          </span>
+          <span>
+            <svg class="swatch fw" viewBox="0 0 48 48" aria-hidden="true"><polygon class="body" points="24,5 44,19.5 36.5,42 11.5,42 4,19.5"/></svg>
+            <span data-i18n="legendFw">FW</span>
+          </span>
+        </div>
+        <!-- 凡例の下：元に戻す → 名前の大きさ（縦並び・中央）。ID とイベントは従来どおり -->
+        <div class="pitch-controls">
+          <button type="button" class="btn" id="btnUndo" disabled data-i18n="btnUndo">元に戻す</button>
+          <div class="name-size" role="group" data-i18n-aria="nameSizeGroup" aria-label="名前の大きさ">
+            <span class="group-label" data-i18n="nameSizeLabel">名前</span>
+            <button type="button" class="size-btn" data-size="s" data-i18n="nameSizeS">小</button>
+            <button type="button" class="size-btn is-on" data-size="m" data-i18n="nameSizeM">中</button>
+            <button type="button" class="size-btn" data-size="l" data-i18n="nameSizeL">大</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="app-foot" id="appFoot">
+      <a class="home-link" id="homeLink" href="https://jlfan.jp/11fan/" target="_blank" rel="noopener" data-i18n="aboutPage">紹介ページ</a>
+      <span class="app-version" id="appVersion"></span>
+    </p>
+  </div>
+
+  <div class="overlay" id="editorOverlay">
+    <div class="modal" role="dialog" aria-labelledby="editorTitle">
+      <div class="modal-head">
+        <h3 id="editorTitle" data-i18n="editTitle">選手を編集</h3>
+        <button type="button" class="btn primary" id="btnEditorClose" data-i18n="btnSave">保存</button>
+      </div>
+      <div class="row">
+        <label for="editNumber" data-i18n="labelNumber">背番号</label>
+        <input id="editNumber" type="text" inputmode="numeric" maxlength="2" placeholder="（0〜99）" data-i18n-placeholder="phNumber">
+      </div>
+      <div class="row">
+        <label for="editName" data-i18n="labelPlayerName">選手名</label>
+        <input id="editName" type="text" maxlength="16" autocomplete="off">
+      </div>
+      <div class="row">
+        <label data-i18n="labelPosition">ポジション</label>
+        <div class="pos-picks" id="posPicks">
+          <button type="button" class="pos-pick" data-pos="GK">GK</button>
+          <button type="button" class="pos-pick" data-pos="DF">DF</button>
+          <button type="button" class="pos-pick" data-pos="MF">MF</button>
+          <button type="button" class="pos-pick" data-pos="FW">FW</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" id="btnEditFromView" data-i18n="editInEditMode" hidden>編集モードで変更</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirmOverlay">
+    <div class="modal confirm-modal" role="dialog" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle" data-i18n="newConfirmTitle">新規作成をしますか？</h3>
+      <p class="confirm-body" id="confirmBody" data-i18n="newConfirmBody">今のチームは、マイチームにそのまま残ります。ひな形を選ぶと、新しいチームを作ります。</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn primary" id="btnConfirmOk" data-i18n="newConfirmOk">ひな形を選ぶ</button>
+        <button type="button" class="btn" id="btnConfirmCancel" data-i18n="newConfirmCancel">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="templateOverlay">
+    <div class="modal" role="dialog" aria-labelledby="templateTitle">
+      <div class="modal-head">
+        <h3 id="templateTitle" data-i18n="pickTemplateTitle">ひな形を選ぶ</h3>
+        <button type="button" class="btn" id="btnTplPickerCancel" data-i18n="templateCancel">キャンセル</button>
+      </div>
+      <p class="confirm-body" data-i18n="pickTemplateBody">フォーメーションを選ぶと、グラウンドに選手が配置されます。</p>
+      <div class="tmpl-picker">
+        <button type="button" class="btn tmpl" data-formation="4-4-2">4-4-2</button>
+        <button type="button" class="btn tmpl" data-formation="4-3-3">4-3-3</button>
+        <button type="button" class="btn tmpl" data-formation="3-5-2">3-5-2</button>
+        <button type="button" class="btn tmpl" data-formation="4-2-3-1">4-2-3-1</button>
+        <button type="button" class="btn tmpl" data-formation="3-4-3">3-4-3</button>
+        <button type="button" class="btn tmpl" data-formation="5-3-2">5-3-2</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ------------------------------------------------------------------
+     * I18N — UI copy (provisional).
+     * Menu names, labels, and messages may change later.
+     * Edit wording ONLY in this I18N object (ja / en).
+     * The app display name is APP.name (not I18N).
+     * アプリの表示名は I18N ではなく、先頭の APP.name を使う。
+     * Do not hard-code user-visible strings elsewhere.
+     * ------------------------------------------------------------------ */
+    var I18N = {
+      ja: {
+        tagline: "自分だけのイレブンを組もう",
+        langGroup: "表示言語",
+        labelTeam: "チーム名",
+        labelNickname: "作成者ニックネーム",
+        labelAuto: "自動表記（DF-MF-FW）",
+        autoComputed: "人数から自動計算",
+        btnNew: "新規作成",
+        btnDuplicate: "複製",
+        btnDelete: "削除",
+        btnExportJson: "JSON書き出し",
+        btnImportJson: "JSON読み込み",
+        btnSaveImage: "画像として保存",
+        myTeams: "マイチーム",
+        pitchAria: "サッカーピッチ",
+        legendGk: "GK",
+        legendDf: "DF",
+        legendMf: "MF",
+        legendFw: "FW",
+        editTitle: "選手を編集",
+        labelNumber: "背番号",
+        phNumber: "（0〜99）",
+        labelPlayerName: "選手名",
+        labelPosition: "ポジション",
+        btnClose: "閉じる",
+        btnSave: "保存",
+        unnamedTeam: "名称未設定",
+        btnOpen: "開く",
+        saveFailed: "保存できませんでした（容量不足の可能性があります）",
+        numberInvalid: "背番号は0〜99の整数で入力してください。",
+        numberDuplicate: "背番号{n}は、すでに他の選手が使っています",
+        gkMustRemain: "GKは必ず1人必要なので、変更できません。別の選手をGKにすると交代できます。",
+        gkSwapped: "GKを交代しました。前のGKは「{pos}」になりました。",
+        teamCreated: "新しいチームを作りました",
+        copySuffix: "のコピー",
+        teamDuplicated: "チームを複製しました",
+        deleteConfirm: "「{name}」を削除しますか？この操作は取り消せません。",
+        teamDeleted: "チームを削除しました",
+        importNeed11: "読み込めませんでした。11人分の選手データが必要です。",
+        importNeedGk: "読み込めませんでした。GKはちょうど1人である必要があります。",
+        importNumberRange: "読み込めませんでした。背番号は0〜99の整数である必要があります。",
+        importNumberDup: "読み込めませんでした。背番号{n}は重複しています。",
+        importOk: "チームを読み込みました",
+        importBadJson: "JSONの形式が正しくありません。",
+        importTooLarge: "ファイルが大きすぎます。",
+        importTeamLimit: "保存できるチーム数の上限に達しています。",
+        storeRepaired: "一部の保存データを読み込めませんでした。",
+        pngCreator: "作成者：",
+        imageFailed: "画像を作れませんでした",
+        imageSaved: "画像を保存しました",
+        foldMeta: "チーム情報",
+        foldOps: "チーム操作",
+        templateCancel: "キャンセル",
+        emptyPitchHint: "新規作成から、ひな形のフォーメーションを選んでください",
+        emptyTeams: "まだチームがありません",
+        pickTemplateTitle: "ひな形を選ぶ",
+        pickTemplateBody: "フォーメーションを選ぶと、グラウンドに選手が配置されます。",
+        newConfirmTitle: "新規作成をしますか？",
+        newConfirmBody: "今のチームは、マイチームにそのまま残ります。ひな形を選ぶと、新しいチームを作ります。",
+        newConfirmOk: "ひな形を選ぶ",
+        newConfirmCancel: "キャンセル",
+        btnUndo: "元に戻す",
+        undoDone: "ひとつ前の状態に戻しました",
+        undoConfirmTitle: "元に戻しますか？",
+        undoConfirmBody: "ひとつ前の状態に戻します。この操作のあと、やり直すことはできません。",
+        undoConfirmOk: "元に戻す",
+        undoConfirmCancel: "キャンセル",
+        editingBanner: "編集中",
+        viewingBanner: "閲覧モード",
+        modeGroup: "表示モード",
+        modeView: "閲覧",
+        dockView: "閲覧モード",
+        dockEdit: "編集モード",
+        modeEdit: "編集",
+        modeViewHint: "駒は固定されています",
+        modeEditHint: "編集モード：駒をドラッグして配置できます",
+        nameSizeGroup: "名前の大きさ",
+        nameSizeLabel: "名前",
+        nameSizeS: "小",
+        nameSizeM: "中",
+        nameSizeL: "大",
+        detailTitle: "選手の情報",
+        editInEditMode: "編集モードで変更",
+        aboutPage: "紹介ページ",
+        appVersion: "バージョン {version}"
+      },
+      en: {
+        tagline: "Build your own eleven",
+        langGroup: "Language",
+        labelTeam: "Team name",
+        labelNickname: "Nickname",
+        labelAuto: "Auto (DF-MF-FW)",
+        autoComputed: "From counts",
+        btnNew: "New team",
+        btnDuplicate: "Copy",
+        btnDelete: "Delete",
+        btnExportJson: "Export",
+        btnImportJson: "Import",
+        btnSaveImage: "Save image",
+        myTeams: "My teams",
+        pitchAria: "Soccer pitch",
+        legendGk: "GK",
+        legendDf: "DF",
+        legendMf: "MF",
+        legendFw: "FW",
+        editTitle: "Edit player",
+        labelNumber: "Number",
+        phNumber: "(0–99)",
+        labelPlayerName: "Name",
+        labelPosition: "Position",
+        btnClose: "Close",
+        btnSave: "Save",
+        unnamedTeam: "Untitled",
+        btnOpen: "Open",
+        saveFailed: "Couldn’t save (storage may be full).",
+        numberInvalid: "Shirt numbers must be a whole number from 0 to 99.",
+        numberDuplicate: "Shirt number {n} is already used by another player.",
+        gkMustRemain: "You must have exactly one GK. To change, assign another player as GK.",
+        gkSwapped: "Goalkeeper swapped. The previous GK is now {pos}.",
+        teamCreated: "New team created.",
+        copySuffix: " (copy)",
+        teamDuplicated: "Team duplicated.",
+        deleteConfirm: "Delete “{name}”? This cannot be undone.",
+        teamDeleted: "Team deleted.",
+        importNeed11: "Couldn’t import. A team must have 11 players.",
+        importNeedGk: "Couldn’t import. A team must have exactly one GK.",
+        importNumberRange: "Couldn’t import. Shirt numbers must be whole numbers from 0 to 99.",
+        importNumberDup: "Couldn’t import. Shirt number {n} is used more than once.",
+        importOk: "Team imported.",
+        importBadJson: "That file isn’t valid JSON.",
+        importTooLarge: "That file is too large.",
+        importTeamLimit: "You’ve reached the limit of saved teams.",
+        storeRepaired: "Some saved data could not be loaded.",
+        pngCreator: "Created by: ",
+        imageFailed: "Couldn’t create the image.",
+        imageSaved: "Image saved.",
+        foldMeta: "Team info",
+        foldOps: "Team actions",
+        templateCancel: "Cancel",
+        emptyPitchHint: "Choose New team, then pick a formation template.",
+        emptyTeams: "No saved teams yet",
+        pickTemplateTitle: "Pick template",
+        pickTemplateBody: "Players will be placed on the pitch when you choose a formation.",
+        newConfirmTitle: "Start a new team?",
+        newConfirmBody: "Your current team stays in My teams. Pick a template to create a new team.",
+        newConfirmOk: "Pick template",
+        newConfirmCancel: "Cancel",
+        btnUndo: "Undo",
+        undoDone: "Reverted to the previous state.",
+        undoConfirmTitle: "Undo the last change?",
+        undoConfirmBody: "This restores the previous state. You cannot redo afterwards.",
+        undoConfirmOk: "Undo",
+        undoConfirmCancel: "Cancel",
+        editingBanner: "Editing",
+        viewingBanner: "View mode",
+        modeGroup: "Mode",
+        modeView: "View",
+        dockView: "View",
+        dockEdit: "Edit",
+        modeEdit: "Edit",
+        modeViewHint: "Pieces are locked in place.",
+        modeEditHint: "Drag pieces to place them",
+        nameSizeGroup: "Name size",
+        nameSizeLabel: "Name",
+        nameSizeS: "S",
+        nameSizeM: "M",
+        nameSizeL: "L",
+        detailTitle: "Player info",
+        editInEditMode: "Switch to Edit",
+        aboutPage: "About",
+        appVersion: "Version {version}"
+      }
+    };
+
+    var LIMITS = {
+      teamName: 40,
+      formationName: 40,
+      nickname: 30,
+      playerName: 16,
+      maxTeams: 50,
+      maxJsonBytes: 262144
+    };
+    var COLORS = {
+      GK: { fill: "#FFD8B0", border: "#FFFFFF" },
+      DF: { fill: "#FFF3B0", border: "#FFFFFF" },
+      MF: { fill: "#DDF5E6", border: "#FFFFFF" },
+      FW: { fill: "#BFDDF5", border: "#FFFFFF" }
+    };
+    /* 駒の形（viewBox 0 0 48 48）。GK=盾、DF=六角形、MF=円、FW=五角形。画面と PNG 書出で共通 */
+    var PIECE_SHAPES = {
+      GK: { type: "path", d: "M24 5 L40 10 v14 c0 10-7.2 16.5-16 19 C15.2 40.5 8 34 8 24 V10z", ny: 23 },
+      DF: { type: "polygon", points: "14,6.5 34,6.5 44,24 34,41.5 14,41.5 4,24" },
+      MF: { type: "circle", cx: 24, cy: 24, r: 20 },
+      FW: { type: "polygon", points: "24,5 44,19.5 36.5,42 11.5,42 4,19.5", ny: 26 }
+    };
+    function pieceShapeSpec(pos) {
+      return PIECE_SHAPES[pos] || PIECE_SHAPES.MF;
+    }
+
+    function makePieceEl(pos, className) {
+      var sh = pieceShapeSpec(pos);
+      var el;
+      if (sh.type === "path") {
+        el = document.createElementNS(SVG_NS, "path");
+        el.setAttribute("d", sh.d);
+      } else if (sh.type === "polygon") {
+        el = document.createElementNS(SVG_NS, "polygon");
+        el.setAttribute("points", sh.points);
+      } else {
+        el = document.createElementNS(SVG_NS, "circle");
+        el.setAttribute("cx", "24");
+        el.setAttribute("cy", "24");
+        el.setAttribute("r", "20");
+      }
+      el.setAttribute("class", className);
+      return el;
+    }
+
+    function appendPieceShape(disc, pos) {
+      var svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "disc-shape");
+      svg.setAttribute("viewBox", "0 0 48 48");
+      svg.setAttribute("aria-hidden", "true");
+      svg.appendChild(makePieceEl(pos, "halo"));
+      svg.appendChild(makePieceEl(pos, "body"));
+      disc.appendChild(svg);
+      var num = document.createElement("span");
+      num.className = "disc-num";
+      disc.appendChild(num);
+      return num;
+    }
+
+    function piecePath2D(pos) {
+      var sh = pieceShapeSpec(pos);
+      if (sh.type === "path") return new Path2D(sh.d);
+      if (sh.type === "circle") {
+        var c = new Path2D();
+        c.arc(24, 24, 20, 0, Math.PI * 2);
+        return c;
+      }
+      var p = new Path2D();
+      var pts = sh.points.split(/\s+/);
+      var i, xy;
+      for (i = 0; i < pts.length; i++) {
+        xy = pts[i].split(",");
+        if (i === 0) p.moveTo(+xy[0], +xy[1]);
+        else p.lineTo(+xy[0], +xy[1]);
+      }
+      p.closePath();
+      return p;
+    }
+
+    function drawPieceShape(ctx, pos, cx, cy, r) {
+      var scale = (2 * r) / 48;
+      var col = COLORS[pos] || COLORS.MF;
+      var path = piecePath2D(pos);
+      ctx.save();
+      ctx.translate(cx - r, cy - r);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = col.fill;
+      ctx.fill(path);
+      ctx.shadowColor = "transparent";
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke(path);
+      ctx.restore();
+    }
+
+    var FORMATIONS = {
+      "4-4-2": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 14, y: 73 },
+        { pos: "DF", x: 36, y: 76 },
+        { pos: "DF", x: 64, y: 76 },
+        { pos: "DF", x: 86, y: 73 },
+        { pos: "MF", x: 16, y: 48 },
+        { pos: "MF", x: 38, y: 50 },
+        { pos: "MF", x: 62, y: 50 },
+        { pos: "MF", x: 84, y: 48 },
+        { pos: "FW", x: 35, y: 22 },
+        { pos: "FW", x: 65, y: 22 }
+      ],
+      "4-3-3": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 14, y: 73 },
+        { pos: "DF", x: 36, y: 76 },
+        { pos: "DF", x: 64, y: 76 },
+        { pos: "DF", x: 86, y: 73 },
+        { pos: "MF", x: 28, y: 50 },
+        { pos: "MF", x: 50, y: 55 },
+        { pos: "MF", x: 72, y: 50 },
+        { pos: "FW", x: 16, y: 22 },
+        { pos: "FW", x: 50, y: 17 },
+        { pos: "FW", x: 84, y: 22 }
+      ],
+      "3-5-2": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 26, y: 75 },
+        { pos: "DF", x: 50, y: 77 },
+        { pos: "DF", x: 74, y: 75 },
+        { pos: "MF", x: 10, y: 44 },
+        { pos: "MF", x: 30, y: 52 },
+        { pos: "MF", x: 50, y: 54 },
+        { pos: "MF", x: 70, y: 52 },
+        { pos: "MF", x: 90, y: 44 },
+        { pos: "FW", x: 36, y: 22 },
+        { pos: "FW", x: 64, y: 22 }
+      ],
+      "4-2-3-1": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 14, y: 73 },
+        { pos: "DF", x: 36, y: 76 },
+        { pos: "DF", x: 64, y: 76 },
+        { pos: "DF", x: 86, y: 73 },
+        { pos: "MF", x: 34, y: 58 },
+        { pos: "MF", x: 66, y: 58 },
+        { pos: "MF", x: 16, y: 36 },
+        { pos: "MF", x: 50, y: 38 },
+        { pos: "MF", x: 84, y: 36 },
+        { pos: "FW", x: 50, y: 17 }
+      ],
+      "3-4-3": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 26, y: 75 },
+        { pos: "DF", x: 50, y: 77 },
+        { pos: "DF", x: 74, y: 75 },
+        { pos: "MF", x: 14, y: 48 },
+        { pos: "MF", x: 38, y: 50 },
+        { pos: "MF", x: 62, y: 50 },
+        { pos: "MF", x: 86, y: 48 },
+        { pos: "FW", x: 18, y: 21 },
+        { pos: "FW", x: 50, y: 17 },
+        { pos: "FW", x: 82, y: 21 }
+      ],
+      "5-3-2": [
+        { pos: "GK", x: 50, y: 91 },
+        { pos: "DF", x: 10, y: 70 },
+        { pos: "DF", x: 28, y: 75 },
+        { pos: "DF", x: 50, y: 77 },
+        { pos: "DF", x: 72, y: 75 },
+        { pos: "DF", x: 90, y: 70 },
+        { pos: "MF", x: 28, y: 48 },
+        { pos: "MF", x: 50, y: 50 },
+        { pos: "MF", x: 72, y: 48 },
+        { pos: "FW", x: 36, y: 22 },
+        { pos: "FW", x: 64, y: 22 }
+      ]
+    };
+
+    var state = {
+      lang: "ja",
+      nameSize: "m",
+      editMode: false,
+      editorReadonly: false,
+      undo: null,
+      pendingConfirm: null,
+      fieldUndoKey: null,
+      currentId: null,
+      teams: [],
+      editingId: null,
+      storeWarning: null,
+      sigs: null
+    };
+
+    function t(key, vars) {
+      var dict = I18N[state.lang] || I18N.ja;
+      var s = (dict[key] != null ? dict[key] : I18N.ja[key]) || key;
+      if (vars) {
+        s = s.replace(/\{(\w+)\}/g, function (_, k) {
+          return vars[k] != null ? String(vars[k]) : "";
+        });
+      }
+      return s;
+    }
+
+    function loadLang() {
+      try {
+        var v = localStorage.getItem(APP.langKey);
+        if (v === "en" || v === "ja") return v;
+      } catch (e) {}
+      return "ja";
+    }
+
+    function saveLang() {
+      try { localStorage.setItem(APP.langKey, state.lang); } catch (e) {}
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang === "en" ? "en" : "ja";
+      document.title = APP.name;
+      var logoSvg = document.querySelector(".brand-logo svg");
+      if (logoSvg) logoSvg.setAttribute("aria-label", APP.name);
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+      });
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-lang") === state.lang);
+      });
+      mountAppChrome();
+    }
+
+    function mountAppChrome() {
+      var foot = document.getElementById("appFoot");
+      var link = document.getElementById("homeLink");
+      var verEl = document.getElementById("appVersion");
+      var url = APP.homeUrl ? String(APP.homeUrl) : "";
+      var ver = APP.version ? String(APP.version) : "";
+      if (link) {
+        if (url) {
+          link.hidden = false;
+          link.setAttribute("href", url);
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener");
+        } else {
+          link.hidden = true;
+          link.removeAttribute("href");
+        }
+      }
+      if (verEl) {
+        if (ver) {
+          verEl.hidden = false;
+          verEl.textContent = t("appVersion", { version: ver });
+        } else {
+          verEl.hidden = true;
+          verEl.textContent = "";
+        }
+      }
+      if (foot) {
+        var showFoot = (link && !link.hidden) || (verEl && !verEl.hidden);
+        foot.hidden = !showFoot;
+      }
+    }
+
+    function setLang(lang) {
+      if (lang !== "en" && lang !== "ja") lang = "ja";
+      state.lang = lang;
+      saveLang();
+      renderAll();
+    }
+
+    var els = {
+      pitch: document.getElementById("pitch"),
+      teamName: document.getElementById("teamName"),
+      nickname: document.getElementById("nickname"),
+      autoNotation: document.getElementById("autoNotation"),
+      teamList: document.getElementById("teamList"),
+      overlay: document.getElementById("editorOverlay"),
+      editNumber: document.getElementById("editNumber"),
+      editName: document.getElementById("editName"),
+      toast: document.getElementById("toast"),
+      fileImport: document.getElementById("fileImport")
+    };
+
+    function uid(prefix) {
+      return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function currentTeam() {
+      for (var i = 0; i < state.teams.length; i++) {
+        if (state.teams[i].id === state.currentId) return state.teams[i];
+      }
+      return null;
+    }
+
+    function clipText(s, max) {
+      return String(s == null ? "" : s)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+        .trim()
+        .slice(0, max);
+    }
+
+    function clipId(s, prefix) {
+      var v = String(s == null ? "" : s).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+      return v || uid(prefix);
+    }
+
+    function clipCoord(v, fallback, min, max) {
+      var n = Number(v);
+      if (!isFinite(n)) n = fallback;
+      return Math.round(Math.max(min, Math.min(max, n)) * 10) / 10;
+    }
+
+    function uniqueShirtNumbers(players) {
+      var used = {};
+      players.forEach(function (p) {
+        if (p.number && !used[p.number]) used[p.number] = true;
+        else p.number = null;
+      });
+      var next = 0;
+      players.forEach(function (p) {
+        if (p.number) return;
+        while (next <= 99 && used[String(next)]) next++;
+        p.number = next <= 99 ? String(next) : "0";
+        used[p.number] = true;
+        next++;
+      });
+    }
+
+    function sanitizePlayer(raw, strict) {
+      if (!raw || typeof raw !== "object") return null;
+      var pos = raw.position;
+      if (pos !== "GK" && pos !== "DF" && pos !== "MF" && pos !== "FW") {
+        if (strict) return null;
+        pos = "MF";
+      }
+      var parsed = parseShirtNumber(raw.number);
+      if (strict && parsed == null) return null;
+      return {
+        id: clipId(raw.id, "p"),
+        number: parsed,
+        name: clipText(raw.name, LIMITS.playerName),
+        position: pos,
+        x: clipCoord(raw.x, 50, 3, 97),
+        y: clipCoord(raw.y, 50, 4, 96)
+      };
+    }
+
+    function sanitizeTeam(raw, strict) {
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.players) || raw.players.length !== 11) return null;
+      var players = [];
+      var seenNums = {};
+      for (var i = 0; i < 11; i++) {
+        var p = sanitizePlayer(raw.players[i], !!strict);
+        if (!p) return null;
+        if (strict) {
+          if (seenNums[p.number]) return null;
+          seenNums[p.number] = true;
+        }
+        players.push(p);
+      }
+      if (!strict) uniqueShirtNumbers(players);
+      var gk = 0;
+      players.forEach(function (p) { if (p.position === "GK") gk++; });
+      if (gk !== 1) return null;
+      var last = clipText(raw.lastTemplate, 20);
+      if (!FORMATIONS[last]) last = "";
+      var created = Number(raw.createdAt);
+      var updated = Number(raw.updatedAt);
+      return {
+        id: clipId(raw.id, "t"),
+        createdAt: isFinite(created) ? created : Date.now(),
+        updatedAt: isFinite(updated) ? updated : Date.now(),
+        teamName: clipText(raw.teamName, LIMITS.teamName),
+        formationName: clipText(raw.formationName, LIMITS.formationName),
+        nickname: clipText(raw.nickname, LIMITS.nickname),
+        lastTemplate: last,
+        players: players
+      };
+    }
+
+    function dedupeTeamIds(teams) {
+      var seen = {};
+      teams.forEach(function (team) {
+        if (seen[team.id]) team.id = uid("t");
+        seen[team.id] = true;
+      });
+      return teams;
+    }
+
+    function newTeam(partial) {
+      var now = Date.now();
+      var players = (partial && partial.players) ? partial.players : playersFromTemplate("4-4-2");
+      return {
+        id: uid("t"),
+        createdAt: now,
+        updatedAt: now,
+        teamName: clipText(partial && partial.teamName, LIMITS.teamName),
+        formationName: clipText(partial && partial.formationName, LIMITS.formationName),
+        nickname: clipText(partial && partial.nickname, LIMITS.nickname),
+        lastTemplate: (partial && FORMATIONS[partial.lastTemplate]) ? partial.lastTemplate : "",
+        players: players
+      };
+    }
+
+    function readLocal(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    /* Keys this app uses. Do not delete these, or any APP.legacyStorageKeys.
+       このアプリが使うキー。以下と legacyStorageKeys は消さない。
+         APP.storageKey  (my11-v1)  — teams
+         APP.langKey     (my11-lang)
+         APP.sizeKey     (my11-name-size)
+       v1〜v7 を調べた範囲では、これ以外の自前キーは使っていない。
+       将来、使わなくなったキーが分かったら OBSOLETE_STORAGE_KEYS に追加する。
+       APP.storageKey + "-unreadable" … 保存データの一部または全部が読めなかったとき、
+       上書き保存で失われないよう、元の文字列を1回だけ控えておく（自動では消さない）。 */
+    var OBSOLETE_STORAGE_KEYS = [];
+
+    function keepStorageKey(key) {
+      if (!key) return true;
+      if (key === APP.storageKey || key === APP.langKey || key === APP.sizeKey) return true;
+      if (key === unreadableKey()) return true;
+      var legacy = APP.legacyStorageKeys || [];
+      var i;
+      for (i = 0; i < legacy.length; i++) if (legacy[i] === key) return true;
+      return false;
+    }
+
+    function unreadableKey() {
+      return APP.storageKey + "-unreadable";
+    }
+
+    function keepUnreadableCopy(raw) {
+      if (!raw) return;
+      state.storeWarning = "storeRepaired";
+      try {
+        if (!localStorage.getItem(unreadableKey())) localStorage.setItem(unreadableKey(), raw);
+      } catch (e) {}
+    }
+
+    function sweepObsoleteStorage() {
+      var i, key;
+      for (i = 0; i < OBSOLETE_STORAGE_KEYS.length; i++) {
+        key = OBSOLETE_STORAGE_KEYS[i];
+        if (keepStorageKey(key)) continue;
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    }
+
+    function loadStore() {
+      var raw = null;
+      try {
+        /* Current key first. If empty, try APP.legacyStorageKeys (for a future
+           key change). Data loaded from a legacy key is saved under
+           APP.storageKey; the old key is left in place.
+           現行キーを先に読む。空なら旧キーを試す。旧キーから読めたら
+           現行キーへ保存する（旧キーは消さない）。 */
+        raw = readLocal(APP.storageKey);
+        var fromLegacy = false;
+        if (!raw) {
+          var keys = APP.legacyStorageKeys || [];
+          var ki, legacyRaw;
+          for (ki = 0; ki < keys.length; ki++) {
+            legacyRaw = readLocal(keys[ki]);
+            if (legacyRaw) { raw = legacyRaw; fromLegacy = true; break; }
+          }
+        }
+        if (!raw) return false;
+        if (raw.length > LIMITS.maxJsonBytes * 8) { keepUnreadableCopy(raw); return false; }
+        var data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.teams)) { keepUnreadableCopy(raw); return false; }
+        var teams = [];
+        var dropped = false;
+        data.teams.forEach(function (rawTeam) {
+          var team = sanitizeTeam(rawTeam, false);
+          if (team) teams.push(team);
+          else dropped = true;
+        });
+        teams = dedupeTeamIds(teams);
+        if (teams.length > LIMITS.maxTeams) {
+          teams.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+          teams = teams.slice(0, LIMITS.maxTeams);
+          dropped = true;
+        }
+        state.teams = teams;
+        state.currentId = null;
+        rememberSignatures();
+        if (dropped) keepUnreadableCopy(raw);
+        if (fromLegacy) {
+          try { saveStore(); } catch (e) {}
+        }
+        return teams.length > 0;
+      } catch (e) {
+        keepUnreadableCopy(raw);
+        return false;
+      }
+    }
+
+    /* 更新日時は「中身が実際に変わったとき」だけ更新する（開いただけ・並べ替えだけでは変えない）。
+       teamSignature は updatedAt を除いた中身の文字列。直近に保存・読込した時点の値を覚えておき、
+       現在のチームの中身がそれと違うときだけ updatedAt を今にする。 */
+    function teamSignature(team) {
+      return JSON.stringify(team, function (k, v) { return k === "updatedAt" ? undefined : v; });
+    }
+
+    function rememberSignatures() {
+      state.sigs = {};
+      state.teams.forEach(function (tm) { state.sigs[tm.id] = teamSignature(tm); });
+    }
+
+    function saveStore() {
+      var team = currentTeam();
+      if (team && state.sigs && state.sigs[team.id] !== teamSignature(team)) team.updatedAt = Date.now();
+      rememberSignatures();
+      try {
+        localStorage.setItem(APP.storageKey, JSON.stringify({
+          currentId: state.currentId,
+          teams: state.teams
+        }));
+      } catch (e) {
+        toast(t("saveFailed"));
+      }
+    }
+
+    var saveTimer = null;
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveStore, 180);
+    }
+
+    function countPositions(players) {
+      var c = { GK: 0, DF: 0, MF: 0, FW: 0 };
+      players.forEach(function (p) { if (c[p.position] != null) c[p.position]++; });
+      return c;
+    }
+
+    function notationOf(players) {
+      var c = countPositions(players);
+      return c.DF + "-" + c.MF + "-" + c.FW;
+    }
+
+    function toast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("is-on");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function () { els.toast.classList.remove("is-on"); }, 2800);
+    }
+
+    function pushUndo() {
+      state.undo = {
+        currentId: state.currentId,
+        teams: JSON.parse(JSON.stringify(state.teams))
+      };
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      var btn = document.getElementById("btnUndo");
+      if (btn) btn.disabled = !(state.undo && state.editMode);
+    }
+
+    function requestUndo() {
+      if (!state.editMode || !state.undo) return;
+      openConfirm("undo");
+    }
+
+    function undoLast() {
+      if (!state.undo) return;
+      dismissEditor();
+      var snap = state.undo;
+      state.undo = null;
+      state.fieldUndoKey = null;
+      state.teams = snap.teams || [];
+      state.currentId = snap.currentId;
+      rememberSignatures(); // 編集前の更新日時のまま戻す（取り消しで日時を進めない）
+      updateUndoButton();
+      renderAll();
+      saveStore();
+      toast(t("undoDone"));
+    }
+
+    function loadNameSize() {
+      try {
+        var v = localStorage.getItem(APP.sizeKey);
+        if (v === "s" || v === "m" || v === "l") return v;
+      } catch (e) {}
+      return "m";
+    }
+
+    function applyNameSize() {
+      document.documentElement.setAttribute("data-name-size", state.nameSize);
+      document.querySelectorAll(".size-btn").forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-size") === state.nameSize);
+      });
+    }
+
+    function setNameSize(size) {
+      if (size !== "s" && size !== "m" && size !== "l") size = "m";
+      state.nameSize = size;
+      try { localStorage.setItem(APP.sizeKey, size); } catch (e) {}
+      applyNameSize();
+      resolveNameOverlaps();
+    }
+
+    function applyModeUI() {
+      var wrap = document.getElementById("pitchWrap");
+      if (wrap) {
+        wrap.classList.toggle("is-edit", state.editMode);
+        wrap.classList.toggle("is-view", !state.editMode);
+      }
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        var mode = btn.getAttribute("data-mode");
+        btn.classList.toggle("is-on", state.editMode ? mode === "edit" : mode === "view");
+      });
+      var hint = document.getElementById("modeHint");
+      if (hint) {
+        hint.setAttribute("data-i18n", state.editMode ? "modeEditHint" : "modeViewHint");
+        hint.textContent = t(state.editMode ? "modeEditHint" : "modeViewHint");
+      }
+      document.querySelectorAll(".mode-dock-pill").forEach(function (pill) {
+        pill.classList.toggle("is-edit", state.editMode);
+      });
+      var banner = document.getElementById("editBanner");
+      if (banner) {
+        banner.classList.toggle("is-edit", state.editMode);
+        banner.classList.toggle("is-view", !state.editMode);
+        var label = banner.querySelector("span");
+        if (label) {
+          label.setAttribute("data-i18n", state.editMode ? "editingBanner" : "viewingBanner");
+          label.textContent = t(state.editMode ? "editingBanner" : "viewingBanner");
+        }
+      }
+      updateUndoButton();
+    }
+
+    function setEditMode(on) {
+      on = !!on;
+      if (!on && els.overlay.classList.contains("is-open") && !state.editorReadonly) {
+        if (!applyEditorFields()) return;
+        dismissEditor();
+        renderTokens();
+        scheduleSave();
+      }
+      state.editMode = on;
+      applyModeUI();
+    }
+
+    function boxesOverlap(a, b) {
+      return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    }
+
+    function nameLabelLimitY() {
+      var legend = document.querySelector(".pitch-wrap .legend");
+      if (legend) return legend.getBoundingClientRect().top - 2;
+      return els.pitch.getBoundingClientRect().bottom;
+    }
+
+    function syncNameSide(tok) {
+      tok.classList.remove("name-above");
+      var lab = tok.querySelector(".pname");
+      if (!lab || lab.classList.contains("is-empty")) return;
+      var r = lab.getBoundingClientRect();
+      if (r.width > 0 && r.bottom > nameLabelLimitY()) tok.classList.add("name-above");
+    }
+
+    function resolveNameOverlaps() {
+      var tokens = [].slice.call(els.pitch.querySelectorAll(".token"));
+      tokens.forEach(function (tok) {
+        tok.classList.remove("name-shift-right", "name-above");
+      });
+      requestAnimationFrame(function () {
+        var limit = nameLabelLimitY();
+        var items = tokens.map(function (tok) {
+          var lab = tok.querySelector(".pname");
+          var r = lab && !lab.classList.contains("is-empty") ? lab.getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.bottom > limit) {
+            tok.classList.add("name-above");
+            r = lab.getBoundingClientRect();
+          }
+          return { tok: tok, lab: lab, r: r };
+        }).filter(function (x) { return x.r && x.r.width > 0; });
+        for (var i = 0; i < items.length; i++) {
+          for (var j = i + 1; j < items.length; j++) {
+            if (!boxesOverlap(items[i].r, items[j].r)) continue;
+            var a = items[i], b = items[j];
+            var lower = a.r.top >= b.r.top ? a : b;
+            if (!lower.tok.classList.contains("name-above")) {
+              lower.tok.classList.add("name-above");
+              lower.r = lower.lab.getBoundingClientRect();
+            } else if (!lower.tok.classList.contains("name-shift-right")) {
+              lower.tok.classList.add("name-shift-right");
+              lower.r = lower.lab.getBoundingClientRect();
+            }
+          }
+        }
+      });
+    }
+
+    function openOverlay(id) {
+      var ov = document.getElementById(id);
+      if (ov) ov.classList.add("is-open");
+    }
+    function closeOverlay(id) {
+      var ov = document.getElementById(id);
+      if (ov) ov.classList.remove("is-open");
+    }
+
+    function setConfirmCopy(kind) {
+      var map = {
+        new: {
+          title: "newConfirmTitle",
+          body: "newConfirmBody",
+          ok: "newConfirmOk",
+          cancel: "newConfirmCancel"
+        },
+        undo: {
+          title: "undoConfirmTitle",
+          body: "undoConfirmBody",
+          ok: "undoConfirmOk",
+          cancel: "undoConfirmCancel"
+        }
+      };
+      var keys = map[kind] || map.new;
+      var title = document.getElementById("confirmTitle");
+      var body = document.getElementById("confirmBody");
+      var ok = document.getElementById("btnConfirmOk");
+      var cancel = document.getElementById("btnConfirmCancel");
+      if (title) { title.setAttribute("data-i18n", keys.title); title.textContent = t(keys.title); }
+      if (body) { body.setAttribute("data-i18n", keys.body); body.textContent = t(keys.body); }
+      if (ok) { ok.setAttribute("data-i18n", keys.ok); ok.textContent = t(keys.ok); }
+      if (cancel) { cancel.setAttribute("data-i18n", keys.cancel); cancel.textContent = t(keys.cancel); }
+    }
+
+    function openConfirm(kind) {
+      state.pendingConfirm = kind;
+      setConfirmCopy(kind);
+      openOverlay("confirmOverlay");
+    }
+    function closeConfirm() {
+      state.pendingConfirm = null;
+      closeOverlay("confirmOverlay");
+    }
+    function openTemplatePicker() { openOverlay("templateOverlay"); }
+    function closeTemplatePicker() { closeOverlay("templateOverlay"); }
+
+    function requestNewTeam() {
+      if (currentTeam()) openConfirm("new");
+      else openTemplatePicker();
+    }
+
+    function confirmPending() {
+      var kind = state.pendingConfirm;
+      closeConfirm();
+      if (kind === "undo") undoLast();
+      else if (kind === "new") openTemplatePicker();
+    }
+
+    function defaultPlayerName(pos) {
+      if (pos === "GK" || pos === "DF" || pos === "MF" || pos === "FW") return "（ " + pos + " ）";
+      return "（ MF ）";
+    }
+
+    function isDefaultPlayerName(name) {
+      return name === "（ GK ）" || name === "（ DF ）" || name === "（ MF ）" || name === "（ FW ）";
+    }
+
+    function followDefaultName(player, nextPos) {
+      if (player && isDefaultPlayerName(player.name)) player.name = defaultPlayerName(nextPos);
+    }
+
+    function playersFromTemplate(name) {
+      var slots = FORMATIONS[name] || FORMATIONS["4-4-2"];
+      return slots.map(function (slot, i) {
+        return {
+          id: uid("p"),
+          number: String(i + 1),
+          name: defaultPlayerName(slot.pos),
+          position: slot.pos,
+          x: slot.x,
+          y: slot.y
+        };
+      });
+    }
+
+    function createTeamFromTemplate(name) {
+      if (!FORMATIONS[name]) return;
+      closeTemplatePicker();
+      if (teamLimitReached()) return;
+      dismissEditor();
+      pushUndo();
+      var team = newTeam({
+        formationName: name,
+        lastTemplate: name,
+        players: playersFromTemplate(name)
+      });
+      state.teams.push(team);
+      state.currentId = team.id;
+      setEditMode(true);
+      renderAll();
+      saveStore();
+      toast(t("teamCreated"));
+    }
+
+    function renderMeta() {
+      var team = currentTeam();
+      var has = !!team;
+      ["teamName", "nickname"].forEach(function (key) {
+        els[key].disabled = !has;
+      });
+      // 複製・削除はマイチームの各チーム内だけ（チーム情報エリアからは外した）
+      ["btnExport", "btnPng"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.disabled = !has;
+      });
+      if (!team) {
+        if (document.activeElement !== els.teamName) els.teamName.value = "";
+        if (document.activeElement !== els.nickname) els.nickname.value = "";
+        els.autoNotation.textContent = "—";
+        return;
+      }
+      if (document.activeElement !== els.teamName) els.teamName.value = team.teamName;
+      if (document.activeElement !== els.nickname) els.nickname.value = team.nickname;
+      var note = notationOf(team.players);
+      els.autoNotation.textContent = "";
+      els.autoNotation.appendChild(document.createTextNode(note + " "));
+      var sm = document.createElement("small");
+      sm.setAttribute("data-i18n", "autoComputed");
+      sm.textContent = t("autoComputed");
+      els.autoNotation.appendChild(sm);
+    }
+
+    function renderTeams() {
+      els.teamList.textContent = "";
+      if (!state.teams.length) {
+        var empty = document.createElement("div");
+        empty.className = "team-list-empty";
+        empty.setAttribute("data-i18n", "emptyTeams");
+        empty.textContent = t("emptyTeams");
+        els.teamList.appendChild(empty);
+        return;
+      }
+      var list = state.teams.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+      list.forEach(function (team) {
+        var item = document.createElement("div");
+        item.className = "team-item" + (team.id === state.currentId ? " is-current" : "");
+        item.setAttribute("data-id", team.id);
+        var name = document.createElement("div");
+        name.className = "t-name";
+        name.textContent = team.teamName || t("unnamedTeam");
+        var sub = document.createElement("div");
+        sub.className = "t-sub";
+        var bits = [notationOf(team.players)];
+        if (team.nickname) bits.push(team.nickname);
+        sub.textContent = bits.join(" · ");
+        var actions = document.createElement("div");
+        actions.className = "t-actions";
+        var open = document.createElement("button");
+        open.type = "button";
+        open.className = "btn";
+        open.textContent = t("btnOpen");
+        open.setAttribute("data-act", "open");
+        var dup = document.createElement("button");
+        dup.type = "button";
+        dup.className = "btn";
+        dup.textContent = t("btnDuplicate");
+        dup.setAttribute("data-act", "dup");
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn danger";
+        del.textContent = t("btnDelete");
+        del.setAttribute("data-act", "del");
+        actions.appendChild(open);
+        actions.appendChild(dup);
+        actions.appendChild(del);
+        item.appendChild(name);
+        item.appendChild(sub);
+        item.appendChild(actions);
+        els.teamList.appendChild(item);
+      });
+    }
+
+    function renderTokens() {
+      var team = currentTeam();
+      var wrap = document.getElementById("pitchWrap");
+      els.pitch.querySelectorAll(".token").forEach(function (n) { n.remove(); });
+      if (wrap) wrap.classList.toggle("is-empty", !team);
+      if (!team) return;
+      team.players.forEach(function (p) {
+        var el = document.createElement("div");
+        el.className = "token pos-" + p.position;
+        if (state.editingId === p.id) el.classList.add("is-editing");
+        el.setAttribute("data-id", p.id);
+        el.style.left = p.x + "%";
+        el.style.top = p.y + "%";
+        var disc = document.createElement("div");
+        disc.className = "disc";
+        var num = appendPieceShape(disc, p.position);
+        num.textContent = p.number || "?";
+        var pname = document.createElement("div");
+        pname.className = "pname" + (p.name ? "" : " is-empty");
+        pname.textContent = p.name || "";
+        el.appendChild(disc);
+        el.appendChild(pname);
+        bindTokenPointer(el, p.id);
+        els.pitch.appendChild(el);
+      });
+      resolveNameOverlaps();
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      applyNameSize();
+      applyModeUI();
+      renderMeta();
+      renderTeams();
+      renderTokens();
+    }
+
+    function preventTouchScroll(ev) {
+      ev.preventDefault();
+    }
+
+    var tokenScrollLocked = false;
+    function lockTokenScroll() {
+      if (tokenScrollLocked) return;
+      tokenScrollLocked = true;
+      document.body.classList.add("is-dragging-token");
+      document.addEventListener("touchmove", preventTouchScroll, { passive: false });
+    }
+
+    function unlockTokenScroll() {
+      if (!tokenScrollLocked) return;
+      tokenScrollLocked = false;
+      document.body.classList.remove("is-dragging-token");
+      document.removeEventListener("touchmove", preventTouchScroll, { passive: false });
+    }
+
+    // スマホ：pointerup で編集パネルを開いた直後、ブラウザがタップ位置に
+    // 合成 click を送る。その click が開いたばかりの背景（overlay）に当たり、
+    // パネルがすぐ閉じてしまうため、直後の1回だけ握りつぶす。
+    var suppressClickUntil = 0;
+    document.addEventListener("click", function (ev) {
+      if (!suppressClickUntil) return;
+      var hit = Date.now() < suppressClickUntil;
+      suppressClickUntil = 0;
+      if (!hit) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+    }, true);
+
+    function bindTokenPointer(el, playerId) {
+      var dragging = false;
+      var moved = false;
+      var startX = 0, startY = 0;
+      var pointerId = null;
+      var dragSlop = 25;
+
+      function pointToPercent(ev) {
+        var rect = els.pitch.getBoundingClientRect();
+        var x = ((ev.clientX - rect.left) / rect.width) * 100;
+        var y = ((ev.clientY - rect.top) / rect.height) * 100;
+        return {
+          x: Math.max(3, Math.min(97, x)),
+          y: Math.max(4, Math.min(96, y))
+        };
+      }
+
+      el.addEventListener("click", function () {
+        if (!state.editMode) openEditor(playerId, true);
+      });
+
+      el.addEventListener("pointerdown", function (ev) {
+        if (ev.button != null && ev.button !== 0) return;
+        if (!state.editMode) return;
+        ev.preventDefault();
+        dragging = true;
+        moved = false;
+        pointerId = ev.pointerId;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        dragSlop = ev.pointerType === "touch" ? 144 : 25;
+        el.classList.add("is-dragging");
+        lockTokenScroll();
+        try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+      }, { passive: false });
+
+      el.addEventListener("pointermove", function (ev) {
+        if (!dragging || ev.pointerId !== pointerId) return;
+        ev.preventDefault();
+        var dx = ev.clientX - startX;
+        var dy = ev.clientY - startY;
+        if (!moved && (dx * dx + dy * dy) < dragSlop) return;
+        if (!moved) pushUndo();
+        moved = true;
+        var pos = pointToPercent(ev);
+        var team = currentTeam();
+        var p = team && team.players.filter(function (x) { return x.id === playerId; })[0];
+        if (!p) return;
+        p.x = Math.round(pos.x * 10) / 10;
+        p.y = Math.round(pos.y * 10) / 10;
+        el.style.left = p.x + "%";
+        el.style.top = p.y + "%";
+        syncNameSide(el);
+      });
+
+      function endDrag(ev) {
+        if (!dragging || (ev && ev.pointerId !== pointerId)) return;
+        dragging = false;
+        el.classList.remove("is-dragging");
+        unlockTokenScroll();
+        try { el.releasePointerCapture(pointerId); } catch (e) {}
+        pointerId = null;
+        if (moved) {
+          scheduleSave();
+          resolveNameOverlaps();
+          renderTeams();
+        } else if (ev && ev.type === "pointercancel") {
+          // ブラウザに操作を取り消されたときは開かない
+        } else {
+          if (ev && ev.pointerType && ev.pointerType !== "mouse") {
+            suppressClickUntil = Date.now() + 700;
+          }
+          openEditor(playerId, !state.editMode);
+        }
+      }
+
+      el.addEventListener("pointerup", endDrag);
+      el.addEventListener("pointercancel", endDrag);
+    }
+
+    function setEditorReadonly(ro) {
+      state.editorReadonly = !!ro;
+      els.editNumber.disabled = !!ro;
+      els.editName.disabled = !!ro;
+      var picks = document.getElementById("posPicks");
+      if (picks) picks.classList.toggle("is-disabled", !!ro);
+      var go = document.getElementById("btnEditFromView");
+      if (go) go.hidden = !ro;
+      var title = document.getElementById("editorTitle");
+      if (title) {
+        title.setAttribute("data-i18n", ro ? "detailTitle" : "editTitle");
+        title.textContent = t(ro ? "detailTitle" : "editTitle");
+      }
+      var closeBtn = document.getElementById("btnEditorClose");
+      if (closeBtn) {
+        closeBtn.setAttribute("data-i18n", ro ? "btnClose" : "btnSave");
+        closeBtn.textContent = t(ro ? "btnClose" : "btnSave");
+        closeBtn.classList.toggle("primary", !ro);
+      }
+    }
+
+    function dismissEditor() {
+      if (!els.overlay.classList.contains("is-open") && !state.editingId) return;
+      state.editingId = null;
+      state.editorReadonly = false;
+      els.overlay.classList.remove("is-open");
+      setEditorReadonly(false);
+    }
+
+    function openEditor(playerId, readonly) {
+      var team = currentTeam();
+      var p = team && team.players.filter(function (x) { return x.id === playerId; })[0];
+      if (!p) return;
+      state.editingId = playerId;
+      setEditorReadonly(!!readonly);
+      els.editNumber.value = p.number || "";
+      els.editName.value = p.name || "";
+      document.querySelectorAll(".pos-pick").forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-pos") === p.position);
+      });
+      els.overlay.classList.add("is-open");
+      renderTokens();
+      if (!readonly && window.matchMedia("(pointer: fine)").matches) {
+        setTimeout(function () {
+          try { els.editName.focus({ preventScroll: true }); }
+          catch (err) { els.editName.focus(); }
+        }, 30);
+      }
+    }
+
+    function parseShirtNumber(raw) {
+      var s = String(raw == null ? "" : raw).trim();
+      if (!/^\d{1,2}$/.test(s)) return null;
+      var n = Number(s);
+      if (!isFinite(n) || Math.floor(n) !== n || n < 0 || n > 99) return null;
+      return String(n);
+    }
+
+    function closeEditor() {
+      if (state.editorReadonly) {
+        dismissEditor();
+        renderTokens();
+        return;
+      }
+      if (!applyEditorFields()) return;
+      dismissEditor();
+      renderAll();
+      scheduleSave();
+    }
+
+    function applyEditorFields() {
+      var team = currentTeam();
+      var p = team && team.players.filter(function (x) { return x.id === state.editingId; })[0];
+      if (!p) return false;
+      var parsed = parseShirtNumber(els.editNumber.value);
+      if (parsed == null) {
+        toast(t("numberInvalid"));
+        return false;
+      }
+      var taken = team.players.some(function (x) {
+        return x.id !== p.id && parseShirtNumber(x.number) === parsed;
+      });
+      if (taken) {
+        toast(t("numberDuplicate", { n: parsed }));
+        return false;
+      }
+      var nextName = clipText(els.editName.value, LIMITS.playerName);
+      if (p.number !== parsed || p.name !== nextName) pushUndo();
+      p.number = parsed;
+      p.name = nextName;
+      return true;
+    }
+
+    // ポジション変更後、編集画面の名前欄とポジションのボタンを合わせる（GK交代・通常変更共通）
+    function syncEditorPosition(p) {
+      if (els.editName && isDefaultPlayerName(els.editName.value)) els.editName.value = p.name; // 入力途中の名前は上書きしない
+      document.querySelectorAll(".pos-pick").forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-pos") === p.position);
+      });
+    }
+
+    function trySetPosition(nextPos) {
+      if (state.editorReadonly) return;
+      var team = currentTeam();
+      var p = team && team.players.filter(function (x) { return x.id === state.editingId; })[0];
+      if (!p) return;
+      if (nextPos === p.position) return;
+      var counts = countPositions(team.players);
+      if (p.position === "GK" && nextPos !== "GK") {
+        toast(t("gkMustRemain"));
+        return;
+      }
+      pushUndo();
+      if (nextPos === "GK" && counts.GK >= 1 && p.position !== "GK") {
+        var oldGk = team.players.filter(function (x) { return x.position === "GK"; })[0];
+        var vacated = p.position;
+        p.position = "GK";
+        followDefaultName(p, "GK");
+        if (oldGk) {
+          oldGk.position = vacated;
+          followDefaultName(oldGk, vacated);
+        }
+        syncEditorPosition(p);
+        toast(t("gkSwapped", { pos: vacated }));
+        renderTokens();
+        renderMeta();
+        scheduleSave();
+        return;
+      }
+      p.position = nextPos;
+      followDefaultName(p, nextPos);
+      syncEditorPosition(p);
+      renderTokens();
+      renderMeta();
+      scheduleSave();
+    }
+
+    function switchTeam(id) {
+      if (!state.teams.some(function (team) { return team.id === id; })) return;
+      dismissEditor();
+      state.currentId = id;
+      renderAll();
+      scheduleSave();
+    }
+
+    function duplicateTeam(id) {
+      if (teamLimitReached()) return;
+      var src = state.teams.filter(function (team) { return team.id === (id || state.currentId); })[0];
+      if (!src) return;
+      var copy = sanitizeTeam(src, false);
+      if (!copy) return;
+      pushUndo();
+      copy.id = uid("t");
+      copy.createdAt = Date.now();
+      copy.updatedAt = Date.now();
+      copy.teamName = clipText((src.teamName || t("unnamedTeam")) + t("copySuffix"), LIMITS.teamName);
+      copy.players = copy.players.map(function (pl) {
+        pl.id = uid("p");
+        return pl;
+      });
+      dismissEditor();
+      state.teams.push(copy);
+      state.currentId = copy.id;
+      renderAll();
+      saveStore();
+      toast(t("teamDuplicated"));
+    }
+
+    function deleteTeam(id) {
+      var target = id || state.currentId;
+      var team = state.teams.filter(function (x) { return x.id === target; })[0];
+      if (!team) return;
+      var label = team.teamName || t("unnamedTeam");
+      if (!window.confirm(t("deleteConfirm", { name: label }))) return;
+      pushUndo();
+      dismissEditor();
+      state.teams = state.teams.filter(function (x) { return x.id !== target; });
+      if (state.currentId === target) state.currentId = null;
+      renderAll();
+      saveStore();
+      toast(t("teamDeleted"));
+    }
+
+    function cleanFileName(s) {
+      return clipText(s, 40).replace(/[\\/:*?"<>|]/g, "_").replace(/^\.+/, "").replace(/[\x00-\x1F\x7F]/g, "");
+    }
+
+    function sanitizeFilePart(s) {
+      return cleanFileName(s) || cleanFileName(APP.name) || "app";
+    }
+
+    // ファイルとして保存（JSON・PNG 共通）
+    function downloadBlob(blob, filename) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+
+    // 保存できるチーム数の上限。上限なら案内を出して true を返す（新規作成・複製・読み込み共通）
+    function teamLimitReached() {
+      if (state.teams.length < LIMITS.maxTeams) return false;
+      toast(t("importTeamLimit"));
+      return true;
+    }
+
+    function exportJson() {
+      var team = currentTeam();
+      if (!team) return;
+      var payload = { app: APP.id, version: 1, exportedAt: new Date().toISOString(), team: team };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      downloadBlob(blob, sanitizeFilePart(team.teamName) + ".json");
+    }
+
+    function importJson(file) {
+      if (!file) return;
+      if (file.size > LIMITS.maxJsonBytes) {
+        toast(t("importTooLarge"));
+        return;
+      }
+      if (teamLimitReached()) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var text = String(reader.result || "");
+          if (text.length > LIMITS.maxJsonBytes) {
+            toast(t("importTooLarge"));
+            return;
+          }
+          var data = JSON.parse(text);
+          if (data && typeof data === "object" && Object.prototype.hasOwnProperty.call(data, "app") && !isAcceptedAppId(data.app)) {
+            toast(t("importBadJson"));
+            return;
+          }
+          var src = data && data.team ? data.team : data;
+          if (!src || !Array.isArray(src.players) || src.players.length !== 11) {
+            toast(t("importNeed11"));
+            return;
+          }
+          var i, pl, parsed, seenNums = {}, gkCount = 0;
+          for (i = 0; i < src.players.length; i++) {
+            pl = src.players[i];
+            if (!pl || typeof pl !== "object") {
+              toast(t("importNeed11"));
+              return;
+            }
+            if (pl.position === "GK") gkCount++;
+            else if (pl.position !== "DF" && pl.position !== "MF" && pl.position !== "FW") {
+              toast(t("importNeedGk"));
+              return;
+            }
+            parsed = parseShirtNumber(pl.number);
+            if (parsed == null) {
+              toast(t("importNumberRange"));
+              return;
+            }
+            if (seenNums[parsed]) {
+              toast(t("importNumberDup", { n: parsed }));
+              return;
+            }
+            seenNums[parsed] = true;
+          }
+          if (gkCount !== 1) {
+            toast(t("importNeedGk"));
+            return;
+          }
+          var team = sanitizeTeam(src, true);
+          if (!team) {
+            toast(t("importBadJson"));
+            return;
+          }
+          team.id = uid("t");
+          team.createdAt = Date.now();
+          team.updatedAt = Date.now();
+          team.players.forEach(function (player) { player.id = uid("p"); });
+          dismissEditor();
+          pushUndo();
+          state.teams.push(team);
+          state.currentId = team.id;
+          renderAll();
+          saveStore();
+          toast(t("importOk"));
+        } catch (e) {
+          toast(t("importBadJson"));
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function drawPitchCanvas(ctx, x, y, w, h) {
+      var stripes = 10;
+      for (var i = 0; i < stripes; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#3f9a4e" : "#368945";
+        ctx.fillRect(x, y + (h / stripes) * i, w, h / stripes + 1);
+      }
+      var sx = w / 68;
+      var sy = h / 105;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 0.45;
+      ctx.lineJoin = "round";
+      function rect(rx, ry, rw, rh) { ctx.strokeRect(rx, ry, rw, rh); }
+      ctx.beginPath(); rect(1, 1, 66, 103);
+      ctx.beginPath(); ctx.moveTo(1, 52.5); ctx.lineTo(67, 52.5); ctx.stroke();
+      ctx.beginPath(); ctx.arc(34, 52.5, 9.15, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(34, 52.5, 0.55, 0, Math.PI * 2); ctx.fill();
+      rect(13.84, 1, 40.32, 16.5);
+      rect(24.84, 1, 18.32, 5.5);
+      ctx.beginPath(); ctx.arc(34, 12, 0.5, 0, Math.PI * 2); ctx.fill();
+      function penaltyArc(cx, cy, towardMidY) {
+        var dx = Math.sqrt(9.15 * 9.15 - 5.5 * 5.5);
+        var a1 = Math.atan2(towardMidY * 5.5, -dx);
+        var a2 = Math.atan2(towardMidY * 5.5, dx);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9.15, a1, a2, true);
+        ctx.stroke();
+      }
+      penaltyArc(34, 12, 1);
+      rect(13.84, 87.5, 40.32, 16.5);
+      rect(24.84, 98.5, 18.32, 5.5);
+      ctx.beginPath(); ctx.arc(34, 93, 0.5, 0, Math.PI * 2); ctx.fill();
+      penaltyArc(34, 93, -1);
+      /* corner arcs */
+      ctx.beginPath(); ctx.arc(1, 1, 1, 0, Math.PI / 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(67, 1, 1, Math.PI / 2, Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(1, 104, 1, -Math.PI / 2, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(67, 104, 1, Math.PI, Math.PI * 1.5); ctx.stroke();
+      /* goals */
+      ctx.beginPath(); ctx.moveTo(32.5, 1); ctx.lineTo(32.5, 0.15); ctx.lineTo(35.5, 0.15); ctx.lineTo(35.5, 1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(32.5, 104); ctx.lineTo(32.5, 104.85); ctx.lineTo(35.5, 104.85); ctx.lineTo(35.5, 104); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPitchLegend(ctx, cx, y) {
+      var items = [
+        { label: t("legendGk"), pos: "GK" },
+        { label: t("legendDf"), pos: "DF" },
+        { label: t("legendMf"), pos: "MF" },
+        { label: t("legendFw"), pos: "FW" }
+      ];
+      var sw = 16, gap = 8, itemGap = 28;
+      ctx.font = "600 16px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      var widths = items.map(function (it) {
+        return sw + gap + ctx.measureText(it.label).width;
+      });
+      var total = widths.reduce(function (a, b) { return a + b; }, 0) + itemGap * (items.length - 1);
+      var x = cx - total / 2;
+      items.forEach(function (it, i) {
+        drawPieceShape(ctx, it.pos, x + sw / 2, y, sw / 2);
+        ctx.fillStyle = "#e8f3e8";
+        ctx.fillText(it.label, x + sw + gap, y);
+        x += widths[i] + itemGap;
+      });
+    }
+
+    function exportPng() {
+      var team = currentTeam();
+      if (!team) return;
+      var W = 900, H = 1400;
+      var canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#1c3b24";
+      ctx.fillRect(0, 0, W, H);
+
+      /* header banner */
+      ctx.fillStyle = "#f6f4ee";
+      ctx.fillRect(0, 0, W, 168);
+      drawBrandLogo(ctx, 40, 18, 28);
+      ctx.fillStyle = "#2C2A26";
+      var title = clipText(team.teamName || t("unnamedTeam"), LIMITS.teamName);
+      // 長いチーム名は幅に収まるまで小さくする（下限22px）。それでも入らなければ末尾を「…」にする
+      var titlePx = 36;
+      var titleMaxW = W - 80;
+      ctx.font = "800 " + titlePx + "px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+      while (titlePx > 22 && ctx.measureText(title).width > titleMaxW) {
+        titlePx--;
+        ctx.font = "800 " + titlePx + "px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+      }
+      if (ctx.measureText(title).width > titleMaxW) {
+        while (title.length > 1 && ctx.measureText(title + "…").width > titleMaxW) title = title.slice(0, -1);
+        title += "…";
+      }
+      ctx.fillText(title, 40, 88);
+      ctx.fillStyle = "#2F5D3A";
+      ctx.font = "700 24px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+      ctx.fillText(notationOf(team.players), 40, 126);
+      if (team.nickname) {
+        ctx.fillStyle = "#6B675F";
+        ctx.font = "600 18px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+        var nick = t("pngCreator") + clipText(team.nickname, LIMITS.nickname);
+        var tw = ctx.measureText(nick).width;
+        ctx.fillText(nick, W - 40 - tw, 40);
+      }
+
+      var pad = 40;
+      var pitchY = 188;
+      var legendH = 56;
+      var pitchW = W - pad * 2;
+      var pitchH = pitchW * (105 / 68);
+      if (pitchY + pitchH > H - legendH) {
+        pitchH = H - legendH - pitchY;
+        pitchW = pitchH * (68 / 105);
+      }
+      var pitchX = (W - pitchW) / 2;
+      drawPitchCanvas(ctx, pitchX, pitchY, pitchW, pitchH);
+
+      var r = Math.max(22, pitchW * 0.055);
+      team.players.forEach(function (p) {
+        var cx = pitchX + (p.x / 100) * pitchW;
+        var cy = pitchY + (p.y / 100) * pitchH;
+        var sh = pieceShapeSpec(p.position);
+        var numY = cy + ((sh.ny || 24) - 24) / 48 * (2 * r) + 1;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.4)";
+        ctx.shadowBlur = Math.max(6, r * 0.28);
+        ctx.shadowOffsetY = Math.max(2, r * 0.12);
+        drawPieceShape(ctx, p.position, cx, cy, r);
+        ctx.restore();
+        drawPieceShape(ctx, p.position, cx, cy, r);
+        ctx.fillStyle = "#2C2A26";
+        ctx.font = "400 " + Math.round(r * 0.85) + "px Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.number || "?", cx, numY);
+        if (p.name) {
+          var fontPx = state.nameSize === "l" ? 18 : state.nameSize === "s" ? 14 : 16;
+          var padY = 5;
+          var belowY = cy + r + 18;
+          var nameY = belowY;
+          if (belowY + fontPx / 2 + padY > pitchY + pitchH + 4) nameY = cy - r - 16;
+          ctx.font = "700 " + fontPx + "px Segoe UI, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          var label = p.name;
+          var maxW = Math.max(70, r * 3.2);
+          while (label.length > 1 && ctx.measureText(label).width > maxW) {
+            label = label.slice(0, -1);
+          }
+          if (label !== p.name) label = label.slice(0, Math.max(1, label.length - 1)) + "…";
+          var tw = ctx.measureText(label).width;
+          var padX = 7;
+          ctx.fillStyle = "rgba(18, 22, 16, 0.62)";
+          var bx = cx - tw / 2 - padX, by = nameY - fontPx / 2 - padY + 1;
+          var bw = tw + padX * 2, bh = fontPx + padY * 2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 6);
+          else ctx.rect(bx, by, bw, bh);
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.fillText(label, cx, nameY);
+        }
+      });
+      drawPitchLegend(ctx, W / 2, pitchY + pitchH + 28);
+
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          toast(t("imageFailed"));
+          return;
+        }
+        downloadBlob(blob, sanitizeFilePart(team.teamName) + ".png");
+        toast(t("imageSaved"));
+      }, "image/png");
+    }
+
+    /* events */
+    ["teamName", "nickname"].forEach(function (key) {
+      els[key].addEventListener("input", function () {
+        var team = currentTeam();
+        if (!team) return;
+        var max = key === "nickname" ? LIMITS.nickname : LIMITS.teamName;
+        var v = clipText(els[key].value, max);
+        if (els[key].value !== v) els[key].value = v;
+        if (team[key] !== v) {
+          if (!state.fieldUndoKey) pushUndo();
+          state.fieldUndoKey = key;
+        }
+        team[key] = v;
+        renderTeams();
+        scheduleSave();
+      });
+      els[key].addEventListener("blur", function () {
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (a !== els.teamName && a !== els.nickname) state.fieldUndoKey = null;
+        }, 0);
+      });
+    });
+
+    document.querySelectorAll(".tmpl-picker .btn.tmpl").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        createTeamFromTemplate(btn.getAttribute("data-formation"));
+      });
+    });
+    document.getElementById("btnConfirmOk").addEventListener("click", confirmPending);
+    document.getElementById("btnConfirmCancel").addEventListener("click", closeConfirm);
+    document.getElementById("confirmOverlay").addEventListener("click", function (ev) {
+      if (ev.target.id === "confirmOverlay") closeConfirm();
+    });
+    document.getElementById("btnTplPickerCancel").addEventListener("click", closeTemplatePicker);
+    document.getElementById("templateOverlay").addEventListener("click", function (ev) {
+      if (ev.target.id === "templateOverlay") closeTemplatePicker();
+    });
+    document.getElementById("btnUndo").addEventListener("click", requestUndo);
+    document.querySelectorAll(".mode-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setEditMode(btn.getAttribute("data-mode") === "edit");
+      });
+    });
+    document.querySelectorAll(".size-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setNameSize(btn.getAttribute("data-size"));
+      });
+    });
+    document.getElementById("btnEditFromView").addEventListener("click", function () {
+      var id = state.editingId;
+      setEditMode(true);
+      setEditorReadonly(false);
+      if (id) openEditor(id, false);
+    });
+
+    document.getElementById("btnNew").addEventListener("click", requestNewTeam);
+    document.getElementById("btnNewOnPitch").addEventListener("click", requestNewTeam);
+    document.getElementById("btnExport").addEventListener("click", exportJson);
+    document.getElementById("btnImport").addEventListener("click", function () { els.fileImport.click(); });
+    els.fileImport.addEventListener("change", function () {
+      var f = els.fileImport.files && els.fileImport.files[0];
+      importJson(f);
+      els.fileImport.value = "";
+    });
+    document.getElementById("btnPng").addEventListener("click", exportPng);
+    document.getElementById("btnEditorClose").addEventListener("click", closeEditor);
+    els.overlay.addEventListener("click", function (ev) {
+      if (ev.target === els.overlay) closeEditor();
+    });
+    document.getElementById("posPicks").addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".pos-pick");
+      if (!btn) return;
+      trySetPosition(btn.getAttribute("data-pos"));
+    });
+    els.editNumber.addEventListener("input", function () {
+      els.editNumber.value = String(els.editNumber.value || "").replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d]/g, "").slice(0, 2); // 全角数字は半角にする
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape") return;
+      if (document.getElementById("templateOverlay").classList.contains("is-open")) {
+        closeTemplatePicker();
+        return;
+      }
+      if (document.getElementById("confirmOverlay").classList.contains("is-open")) {
+        closeConfirm();
+        return;
+      }
+      if (els.overlay.classList.contains("is-open")) closeEditor();
+    });
+    document.querySelector(".lang-toggle").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-lang]");
+      if (btn) setLang(btn.getAttribute("data-lang"));
+    });
+    els.teamList.addEventListener("click", function (ev) {
+      var item = ev.target.closest(".team-item");
+      if (!item) return;
+      var id = item.getAttribute("data-id");
+      var actBtn = ev.target.closest("[data-act]");
+      var act = actBtn ? actBtn.getAttribute("data-act") : "open";
+      if (act === "dup") duplicateTeam(id);
+      else if (act === "del") deleteTeam(id);
+      else switchTeam(id);
+    });
+
+    function isMobileLayout() {
+      return window.matchMedia("(max-width: 820px)").matches;
+    }
+
+    function syncFolds(initial) {
+      var folds = ["foldMeta", "foldOps", "teamsPanel"].map(function (id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+      if (!isMobileLayout()) {
+        folds.forEach(function (el) { el.open = true; });
+        return;
+      }
+      // スマホ幅でも最初は開いた状態で表示する（0.11.0〜）。見出しを押せば従来どおり閉じられる。
+      if (initial) {
+        folds.forEach(function (el) { el.open = true; });
+      }
+    }
+
+    window.addEventListener("resize", function () {
+      if (!isMobileLayout()) syncFolds(false);
+    });
+
+    // 常時表示のモード切替の位置（APP.modeTogglePosition）。見た目は CSS だけで切り替わる。
+    (function applyModeTogglePosition() {
+      var pos = String(APP.modeTogglePosition || "none");
+      if (!/^(top|bottom|none)$/.test(pos)) pos = "none";
+      document.body.classList.add("mode-dock-" + pos);
+    })();
+
+    state.lang = loadLang();
+    state.nameSize = loadNameSize();
+    sweepObsoleteStorage();
+    if (!loadStore()) {
+      state.teams = [];
+      state.currentId = null;
+    }
+    syncFolds(true);
+    renderAll();
+    if (state.storeWarning) {
+      toast(t(state.storeWarning));
+      state.storeWarning = null;
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 36" role="img" aria-labelledby="t">
+  <title id="t">11 fan</title>
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="26" x2="84">
+      <stop offset="0" stop-color="#14361f"/>
+      <stop offset=".35" stop-color="#1e7e34"/>
+      <stop offset="1" stop-color="#28a745"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- first 1: handwritten flag + stem, dark green like J -->
+    <path d="M5 13L13 5V29.5" stroke="#14361f" stroke-width="5"/>
+    <!-- second 1: short flag + stem + pitch line under fan (same role as L) -->
+    <path d="M22.5 9.5L26 5V29.5H82" stroke="url(#g)" stroke-width="5"/>
+    <!-- fan: exact paths from logo-jlfan.svg -->
+    <g stroke="#1e7e34" stroke-width="3.4">
+      <path d="M40.5 23V9.5a4.5 4.5 0 0 1 4.5-4.5H46.5M37 13.5H45.5M62 13V23M68.5 13V23M68.5 18a4.5 4.5 0 0 1 9 0V23"/>
+      <circle cx="55.5" cy="18" r="5"/>
+    </g>
+  </g>
+  <path d="M55.5 15.6l2.28 1.66-.87 2.68h-2.82l-.87-2.68z" fill="#28a745"/>
+</svg>
